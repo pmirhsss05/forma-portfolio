@@ -6,3 +6,4 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 
 
 document.querySelectorAll('.orb').forEach(el=>el.remove());document.querySelectorAll('.skill').forEach(d=>{const b=d.querySelector('.skilltoggle');b.addEventListener('click',()=>{const next=!d.classList.contains('expanded');document.querySelectorAll('.skill').forEach(o=>{const on=o===d&&next;o.classList.toggle('expanded',on);o.querySelector('.skilltoggle').setAttribute('aria-expanded',String(on))})})});
+ document.querySelectorAll('.rail .tile').forEach((a,i)=>{a.href='project.html?id='+(i%items.length);a.addEventListener('click',e=>{e.preventDefault();location.assign(a.href)})});
