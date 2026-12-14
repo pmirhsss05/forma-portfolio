@@ -32,16 +32,17 @@ body .case-main .case-credits{padding-bottom:32px}
 .case-pager a{
  display:flex;align-items:center;gap:6px;min-width:0;
  color:var(--case-ink);text-decoration:none;font:500 15px/1.25 Onest,sans-serif;
- transition:transform .48s cubic-bezier(.22,.8,.24,1);
+ transition:transform .48s cubic-bezier(.22,.8,.24,1),translate .3s;
 }
 .case-pager a[rel=prev]{transform:translateX(calc(100% - 48px))}
 .case-pager a[rel=next]{transform:translateX(calc(48px - 100%));justify-content:flex-end;text-align:right}
 .case-pager [aria-hidden]{
  display:grid;place-items:center;flex:0 0 44px;height:44px;pointer-events:auto;
- background:var(--case-bg);border-radius:50%;font:400 21px/1 Onest,sans-serif;
+ border-radius:50%;font:400 21px/1 Onest,sans-serif;
  position:relative;isolation:isolate;
 }
-.case-pager [aria-hidden]::before{content:"";position:absolute;inset:0;border:1px solid currentColor;border-radius:50%;z-index:-1}
+.case-pager [aria-hidden]::before{content:"";position:absolute;inset:0;border:1px solid currentColor;border-radius:50%;z-index:-1;background:var(--case-bg);transition:opacity .2s ease}
+.case-pager.is-open [aria-hidden]::before{opacity:0}
 .case-pager a:focus-visible{outline:none}
 .case-pager a:focus-visible [aria-hidden]{outline:2px solid currentColor;outline-offset:2px}
 .case-pager span:not([aria-hidden]){
@@ -50,9 +51,13 @@ body .case-main .case-credits{padding-bottom:32px}
 }
 .case-pager.is-open a{transform:none}
 .case-pager.is-open span:not([aria-hidden]){opacity:1;pointer-events:auto;transition:opacity .24s .24s}
-@media(hover:hover){.case-pager a:hover [aria-hidden]{color:var(--case-bg);background:var(--case-ink)}}
+@media(hover:hover){
+.case-pager:not(.is-open) a:hover [aria-hidden]{color:var(--case-bg)}
+.case-pager:not(.is-open) a:hover [aria-hidden]::before{background:var(--case-ink);border-color:var(--case-ink)}
+.case-pager a:hover{translate:0 -3px}
+}
 @media(max-width:750px){.case-pager a{font-size:14px;letter-spacing:-.02em}}
-@media(prefers-reduced-motion:reduce){.case-pager a,.case-pager span:not([aria-hidden]){transition:none!important}}
+@media(prefers-reduced-motion:reduce){.case-pager [aria-hidden]::before,.case-pager a,.case-pager span:not([aria-hidden]){transition:none!important;translate:none!important}}
 .case-main .site-preview{overflow:hidden;aspect-ratio:1200/315}
 body .case-main .rebuilt-case .site-preview img{aspect-ratio:auto;height:100%!important;object-fit:cover;object-position:bottom}
 </style><style>
