@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Мастерская · Kseniia Denisova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fefaf0;color:#542916;font:16px/1.45 system-ui}main,header{width:min(920px,92%);margin:auto}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:18px 0;border-bottom:1px solid #54291644}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1.04;font-weight:550;margin:28px 0}h2{font-size:21px;margin:0 auto 0 0}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #54291655;background:transparent;padding:10px 15px;border-radius:12px}button{border-radius:40px;cursor:pointer}button:hover,.primary{background:#542916;color:#fefaf0}button.primary:hover{background:#736f32}button:disabled{opacity:.42;cursor:default}input,textarea{width:100%;margin-top:5px;background:#fffdf8}textarea{resize:vertical;min-height:90px}label{display:block;margin:14px 0;font-size:14px;font-weight:550}label>*{font-weight:400;font-size:16px}article,form{padding:clamp(14px,3vw,30px);border:1px solid #54291642;border-radius:18px;margin:14px 0}form{max-width:530px;margin:6vh auto}small,p{font-size:14px}img{max-width:100%;max-height:200px;border-radius:8px}img:not([src]),[hidden]{display:none!important}.bar{position:sticky;bottom:0;padding:16px 0;background:#fefaf0;border-top:1px solid #54291633}.bar small{margin-right:auto}#status:not(:empty){position:sticky;top:0;background:#f4edce;padding:14px;border-radius:12px;z-index:3}dialog{border:none;background:#fefaf0;width:98vw;height:96vh;padding:8px}iframe{width:100%;height:calc(100% - 55px);border:0}fieldset{border:0;margin:0;padding:0;min-width:0}select{max-width:100%}#catalog button{margin:4px}#catalog{margin:20px 0}
+</style>
+<header><a href="/">Kseniia Denisova</a><span>Портфолио / Редактор</span><button hidden id="logout">Выйти</button></header>
+<main><p id="status" role="status"></p>
+<form id="auth"><h1>Вход в редактор</h1>
+<label>Логин GitHub<input name="login" required autocomplete="username" value="pmirhsss05"></label>
+<div id="setup"><p>Первое подключение на этом устройстве. <a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Portfolio%20editor&amp;contents=write">Создать ключ GitHub ↗</a></p>
+<p>Выбери Only select repositories → forma-portfolio. Проверь Contents → Read and write. Нажми Generate token и вставь ключ ниже. Используй его только здесь.</p>
+<label>Ключ GitHub<input type="password" name="token" autocomplete="off"></label>
+<p>Придумай отдельный пароль для редактора. Он шифрует ключ в этом браузере. Пароль от GitHub здесь не нужен.</p></div>
+<label>Пароль редактора<input name="password" type="password" required minlength="12" placeholder="Минимум 12 символов"></label>
+<button class="primary">Войти</button> <button type="button" id="reconnect">Подключить заново</button></form>
+<fieldset id="studio" hidden><div id="catalog"></div><div id="editor" hidden><h1>Проект</h1><div id="fields"></div><div id="blocks"></div>
+<div class="row"><select id="type" aria-label="Тип блока"></select><button id="add">＋ Добавить блок</button></div>
+<div class="row bar"><small id="save"></small><button id="preview">Предпросмотр</button><button class="primary" id="publish">Опубликовать</button></div></div></fieldset></main>
+<dialog id="modal"><button id="close">Закрыть</button><iframe title="Предпросмотр проекта"></iframe></dialog>
+<script src="blocks.js"></script><script src="editor.js"></script></html>
