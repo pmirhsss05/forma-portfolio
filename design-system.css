@@ -82,7 +82,10 @@ html[lang=ru] .screen.unavailable:after{content:"Шоурил скоро поя�
 @media(hover:hover) and (pointer:fine){
  .index,.index :is(button,a),body.project,body.project :is(a,button){cursor:none}
  .playcursor,.cursor-echo,.case-dot{position:fixed;left:-120px;top:-120px;display:block;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:var(--brown);z-index:100;pointer-events:none}
- .playcursor:not(.tracking),.playcursor span,.playcursor:not(.visible) img{display:none}
+ .playcursor:not(.tracking),.playcursor span{display:none}
+ .playcursor{overflow:hidden;transition:width .26s cubic-bezier(.22,.8,.25,1),height .26s cubic-bezier(.22,.8,.25,1),background-color .16s}
+ .playcursor img{height:100%;opacity:0;transition:opacity .16s}
+ .playcursor.visible img{opacity:1}
  .playcursor.visible{width:92px;height:92px;overflow:hidden;background:var(--blue)}
  .case-dot{opacity:0}
  body.project:has(iframe:hover) .case-dot{display:none}
