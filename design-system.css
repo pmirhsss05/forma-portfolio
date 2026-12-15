@@ -31,7 +31,7 @@ header svg,.case-close svg{width:22px;height:22px}
 .lang{margin-left:auto;display:flex;position:relative;isolation:isolate;border:1px solid;border-radius:100px;padding:3px}
 .nav+.lang{margin-left:22px}
 .lang button{width:34px;height:27px;transition:color .25s}
-.lang:before{content:"";position:absolute;inset:3px auto 3px 3px;width:34px;border-radius:100px;background:var(--brown);z-index:-1;transition:transform .32s ease}
+.lang:before{content:"";position:absolute;inset:3px auto 3px 3px;width:34px;border-radius:100px;background:var(--olive);z-index:-1;transition:transform .32s ease}
 html[lang=en] .lang:before{transform:translateX(100%)}
 html[lang=en] [data-lang=en],html[lang=ru] [data-lang=ru]{color:var(--cream)}
 .locale-copy:not(.is-current){display:none}
