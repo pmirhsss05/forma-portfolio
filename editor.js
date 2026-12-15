@@ -148,18 +148,14 @@ function updateBar(){
 function selectText(obj){
  selected=obj;$('hint').hidden=true;$('format').hidden=false;
  const s=ctx.doc.defaultView.getComputedStyle(obj.el);
- $('fontFamily').value=s.fontFamily.split(',')[0].replaceAll('"','');
- $('fontWeight').value=s.fontWeight;
- $('fontSize').value=Math.round(parseFloat(s.fontSize));
- $('lineHeight').value=Math.round(100*parseFloat(s.lineHeight)/parseFloat(s.fontSize))||120;
  $('color').value='#'+s.color.match(/\d+/g).slice(0,3).map(v=>Number(v).toString(16).padStart(2,'0')).join('');
  $('link').hidden=!obj.el.matches('a')
 }
-for(const k of ['fontFamily','fontSize','fontWeight','lineHeight','color']){
+for(const k of ['color']){
  $(k).onchange=()=>{
  if(!selected||!$(k).value||!$(k).checkValidity())return;
  checkpoint();const style=value(selected.key).style||={};
- style[k]=$(k).value+({fontSize:'px',lineHeight:'%'}[k]||'');selected.el.style[k]=style[k];changed()
+ style.color=$(k).value;selected.el.style.color=style.color;changed()
  }
 }
 $('clearStyle').onclick=()=>{if(selected){checkpoint();delete value(selected.key).style;changed();reload()}};

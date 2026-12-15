@@ -95,7 +95,7 @@ function apply(obj){
  }
  if(!edit&&key.startsWith(page+'/')&&/^[0-9a-f]{8}-/.test(key.split('/')[1])&&kind==='text'&&!el.closest('.case-credits'))el.hidden=!el.textContent.trim();
  if(el.matches('figcaption'))el.hidden=!edit&&!el.textContent;
- if(v.style)for(const k of ['fontFamily','fontSize','fontWeight','lineHeight','color','textAlign','letterSpacing'])if(v.style[k])el.style[k]=v.style[k];
+ if(v.style?.color)el.style.color=v.style.color;
 }
 function refresh(){
  nodes.forEach(apply);

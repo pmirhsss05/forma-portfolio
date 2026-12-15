@@ -9,14 +9,11 @@ body.open main{width:100%;max-width:none}body.open #status:not(:empty){position:
 #studio[hidden]{display:none}
 #studio button,#studio select,#studio input{font-size:13px;padding:8px 12px;width:auto;margin:0;max-width:190px}
 #studio button:hover{background:#542916;color:#fff}
-#studio input[type=number]{width:75px}
 #studio input[type=color]{height:34px;width:42px;padding:3px}
 #tools,#topbar{padding:10px 16px;gap:7px;border-bottom:1px solid #54291628;background:#fffdf8}
 #tools{background:#f2eedf;height:62px;flex-shrink:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
 #tools>*{flex-shrink:0}#format{flex-wrap:nowrap}
 #topbar{min-height:60px}#studio #pages{width:160px}
-#studio input[type=number]{width:68px;padding:8px}
-#studio #fontFamily{width:138px}
 #studio #tools button,#studio #tools select{padding:7px 9px}
 #studio #tools #add{background:#542916;color:#fefaf0}
 #studio #tools #add:hover{background:#736f32}
@@ -55,14 +52,10 @@ body.open main{width:100%;max-width:none}body.open #status:not(:empty){position:
 <span id="move" hidden><button id="up" title="Блок выше">↑</button><button id="down" title="Блок ниже">↓</button><button id="remove">Убрать блок</button></span>
 <span id="hint">Нажми на текст или изображение</span>
 <div id="format" class="row" hidden>
-<select id="fontFamily" aria-label="Шрифт"><option>Bricolage Grotesque</option><option>Onest</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Courier New</option></select>
-<label>px <input id="fontSize" type="number" min="8" max="200"></label>
-<select id="fontWeight" aria-label="Начертание"><option value="400">Regular</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select>
-<label>Интерлиньяж % <input id="lineHeight" type="number" min="70" max="300"></label>
-<input id="color" type="color" title="Цвет текста"><button id="clearStyle">По умолчанию</button><button id="link">Ссылка</button></div>
+<input id="color" type="color" title="Цвет текста"><button id="clearStyle">Сбросить цвет</button><button id="link">Ссылка</button></div>
 <button id="undo" title="Отменить последнее изменение">Отменить</button>
 </div>
 <iframe id="stage" title="Портфолио"></iframe></fieldset>
 <dialog id="palette"><div class="row"><h2>Добавить блок</h2><button id="close">Закрыть</button></div><div id="choices"></div></dialog>
 <input hidden id="upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
-</main><script src="blocks.js?v=studio1"></script><script src="editor.js?v=studio1"></script></html>
+</main><script src="blocks.js?v=studio1"></script><script src="editor.js?v=studio2"></script></html>
