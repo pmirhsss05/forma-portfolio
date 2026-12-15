@@ -1,5 +1,9 @@
 "use strict";
 window.portfolioData ||= [];
+window.siteEdits ||= {};
+if(parent!==window){
+ try{if(parent.portfolioStudio)parent.portfolioStudio.load(window)}catch{}
+}
 function element(tag,cls='',value=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=value;return e
 }

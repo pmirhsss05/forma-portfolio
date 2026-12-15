@@ -2,6 +2,39 @@
 <title>Мастерская · Kseniia Denisova</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fefaf0;color:#542916;font:16px/1.45 system-ui}main,header{width:min(920px,92%);margin:auto}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;padding:18px 0;border-bottom:1px solid #54291644}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1.04;font-weight:550;margin:28px 0}h2{font-size:21px;margin:0 auto 0 0}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #54291655;background:transparent;padding:10px 15px;border-radius:12px}button{border-radius:40px;cursor:pointer}button:hover,.primary{background:#542916;color:#fefaf0}button.primary:hover{background:#736f32}button:disabled{opacity:.42;cursor:default}input,textarea{width:100%;margin-top:5px;background:#fffdf8}textarea{resize:vertical;min-height:90px}label{display:block;margin:14px 0;font-size:14px;font-weight:550}label>*{font-weight:400;font-size:16px}article,form{padding:clamp(14px,3vw,30px);border:1px solid #54291642;border-radius:18px;margin:14px 0}form{max-width:530px;margin:6vh auto}small,p{font-size:14px}img{max-width:100%;max-height:200px;border-radius:8px}img:not([src]),[hidden]{display:none!important}.bar{position:sticky;bottom:0;padding:16px 0;background:#fefaf0;border-top:1px solid #54291633}.bar small{margin-right:auto}#status:not(:empty){position:sticky;top:0;background:#f4edce;padding:14px;border-radius:12px;z-index:3}dialog{border:none;background:#fefaf0;width:98vw;height:96vh;padding:8px}iframe{width:100%;height:calc(100% - 55px);border:0}fieldset{border:0;margin:0;padding:0;min-width:0}select{max-width:100%}#catalog button{margin:4px}#catalog{margin:20px 0}
+
+body.open{overflow:hidden}body.open>header,body.open>main>#status:empty{display:none}
+body.open main{width:100%;max-width:none}body.open #status:not(:empty){position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:20;box-shadow:0 6px 24px #54291622;max-width:90%;cursor:pointer}
+#studio{height:100dvh;display:flex;flex-direction:column}
+#studio[hidden]{display:none}
+#studio button,#studio select,#studio input{font-size:13px;padding:8px 12px;width:auto;margin:0;max-width:190px}
+#studio button:hover{background:#542916;color:#fff}
+#studio input[type=number]{width:75px}
+#studio input[type=color]{height:34px;width:42px;padding:3px}
+#tools,#topbar{padding:10px 16px;gap:7px;border-bottom:1px solid #54291628;background:#fffdf8}
+#tools{background:#f2eedf;height:62px;flex-shrink:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+#tools>*{flex-shrink:0}#format{flex-wrap:nowrap}
+#topbar{min-height:60px}#studio #pages{width:160px}
+#studio input[type=number]{width:68px;padding:8px}
+#studio #fontFamily{width:138px}
+#studio #tools button,#studio #tools select{padding:7px 9px}
+#studio #tools #add{background:#542916;color:#fefaf0}
+#studio #tools #add:hover{background:#736f32}
+#studio label{white-space:nowrap}
+
+#stage{flex:1;min-height:0;width:100%;background:#fff}
+#save{margin-right:auto;font-size:12px}
+#palette{width:min(550px,96%);height:auto;padding:24px;border-radius:20px}
+#palette::backdrop{background:#31170466}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+#choices button{text-align:left;border-radius:12px;min-height:66px}
+#choices b{display:inline-block;min-width:40px;font-size:19px;color:#908d3d}
+#choices button:hover b{color:#fff}
+#studio label{margin:0;font-size:13px}
+#studio #coverPic{width:36px;height:30px;object-fit:cover}
+#studio #move{display:flex;gap:5px}
+#studio #move[hidden]{display:none}
+@media(max-width:720px){#studio button,#studio select{padding:6px 8px}#tools,#topbar{padding:6px}#save{display:none}}
 </style>
 <header><a href="/">Kseniia Denisova</a><span>Портфолио / Редактор</span><button hidden id="logout">Выйти</button></header>
 <main><p id="status" role="status"></p>
@@ -13,8 +46,23 @@
 <p>Придумай отдельный пароль для редактора. Он шифрует ключ в этом браузере. Пароль от GitHub здесь не нужен.</p></div>
 <label>Пароль редактора<input name="password" type="password" required minlength="12" placeholder="Минимум 12 символов"></label>
 <button class="primary">Войти</button> <button type="button" id="reconnect">Подключить заново</button></form>
-<fieldset id="studio" hidden><div id="catalog"></div><div id="editor" hidden><h1>Проект</h1><div id="fields"></div><div id="blocks"></div>
-<div class="row"><select id="type" aria-label="Тип блока"></select><button id="add">＋ Добавить блок</button></div>
-<div class="row bar"><small id="save"></small><button id="preview">Предпросмотр</button><button class="primary" id="publish">Опубликовать</button></div></div></fieldset></main>
-<dialog id="modal"><button id="close">Закрыть</button><iframe title="Предпросмотр проекта"></iframe></dialog>
-<script src="blocks.js"></script><script src="editor.js"></script></html>
+<fieldset id="studio" hidden>
+<div class="row" id="topbar"><strong>FORMA</strong><select id="pages" aria-label="Страница"></select>
+<button id="new">＋ Проект</button><small id="save"></small>
+<button id="mode">Превью</button><button id="keep">Сохранить</button><button class="primary" id="publish">Опубликовать</button><button id="exit">Выйти</button></div>
+<div class="row" id="tools">
+<button id="add" title="Вставить после выбранного блока или в конец">＋ Блок</button><img id="coverPic" alt=""><button id="cover">Обложка</button><button id="tags">Теги</button>
+<span id="move" hidden><button id="up" title="Блок выше">↑</button><button id="down" title="Блок ниже">↓</button><button id="remove">Убрать блок</button></span>
+<span id="hint">Нажми на текст или изображение</span>
+<div id="format" class="row" hidden>
+<select id="fontFamily" aria-label="Шрифт"><option>Bricolage Grotesque</option><option>Onest</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Courier New</option></select>
+<label>px <input id="fontSize" type="number" min="8" max="200"></label>
+<select id="fontWeight" aria-label="Начертание"><option value="400">Regular</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option></select>
+<label>Интерлиньяж % <input id="lineHeight" type="number" min="70" max="300"></label>
+<input id="color" type="color" title="Цвет текста"><button id="clearStyle">По умолчанию</button><button id="link">Ссылка</button></div>
+<button id="undo" title="Отменить последнее изменение">Отменить</button>
+</div>
+<iframe id="stage" title="Портфолио"></iframe></fieldset>
+<dialog id="palette"><div class="row"><h2>Добавить блок</h2><button id="close">Закрыть</button></div><div id="choices"></div></dialog>
+<input hidden id="upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+</main><script src="blocks.js?v=studio1"></script><script src="editor.js?v=studio1"></script></html>
