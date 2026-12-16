@@ -100,11 +100,14 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  document.body.classList.add('pollinosis');
  const film=document.createElement('iframe');
  film.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';film.allowFullscreen=true;
+ const localizedMedia=[];
+ const enFiles={'011162':'011162-en.webp','013384':'013384-en.webp','6':'6-en.webm','gif-4':'gif-4-en.png'};
  function switchFilm(){
   const ru=document.documentElement.lang==='ru';
   const src='https://player.vimeo.com/video/'+(ru?'1069264331':'1104928545')+'?title=0&byline=0&portrait=0';
   if(film.src!==src)film.src=src;
   film.title=p[ru?1:0];
+  localizedMedia.forEach(refresh=>refresh());
  }
  switchFilm();m.append(film);
  new MutationObserver(switchFilm).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -115,9 +118,18 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
   grid.style.setProperty('--n',keys.length);
   grid.style.setProperty('--ratio',keys.length===2&&keys[0]!=='011162'?'662/407':'16/9');
   for(const key of keys){
-   const still=key.startsWith('0'),el=document.createElement(still?'img':'video');
+   const original=key+(key.startsWith('0')?'.webp':'.webm');
+   let current;
+   function refresh(){
+   const file=document.documentElement.lang==='ru'?original:enFiles[key]||original;
+   const still=!file.endsWith('.webm'),el=document.createElement(still?'img':'video');
    if(still){el.alt='';el.loading='lazy'}else{el.muted=true;el.defaultMuted=true;el.playsInline=true;el.autoplay=true;el.loop=true}
-   el.src='pollinosis/'+key+(still?'.webp':'.webm');grid.append(el)
+   el.src='pollinosis/'+file;
+   if(current)current.replaceWith(el);else grid.append(el);
+   current=el;
+   }
+   refresh();
+   if(enFiles[key])localizedMedia.push(refresh);
   }
   m.append(grid)
  }
