@@ -84,9 +84,9 @@ At amoCRM, I create animations for Kommo. I also enjoy automating repetitive tas
 </defs>
 </svg>
 <span>PLAY</span></div><div class="cursor-echo"></div><div class="cursor-echo"></div><div class="cursor-echo"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=studio1"></script><script>
-addCards();const screen=document.querySelector('.screen'),cursor=document.querySelector('.playcursor');screen.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')cursor.classList.add('visible')});
-screen.addEventListener('pointerleave',()=>cursor.classList.remove('visible'));
-window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;cursor.classList.add('tracking');cursor.classList.toggle('visible',screen.contains(e.target))});document.documentElement.addEventListener('pointerleave',()=>cursor.classList.remove('tracking','visible'));window.addEventListener('blur',()=>cursor.classList.remove('tracking','visible'));const echoes=[...document.querySelectorAll('.cursor-echo')];let mx=0,my=0,cx=0,cy=0,ready=false;const ep=echoes.map(()=>({x:0,y:0}));window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;if(!ready){cx=mx;cy=my;ep.forEach(p=>{p.x=mx;p.y=my});ready=true}});function echoFrame(){cx+=(mx-cx)*.72;cy+=(my-cy)*.72;cursor.style.left=cx+'px';cursor.style.top=cy+'px';let x=cx,y=cy;const show=ready&&cursor.classList.contains('tracking')&&!cursor.classList.contains('visible');echoes.forEach((el,i)=>{const p=ep[i];p.x+=(x-p.x)*.58;p.y+=(y-p.y)*.58;el.style.left=p.x+'px';el.style.top=p.y+'px';el.style.transform='translate(-50%,-50%) scale('+[.85,.65,.45][i]+')';el.style.opacity=show?String([.20,.10,.045][i]*Math.min(1,Math.hypot(cx-p.x,cy-p.y)/12)):0;x=p.x;y=p.y});requestAnimationFrame(echoFrame)}requestAnimationFrame(echoFrame);screen.addEventListener('click',()=>{
+addCards();const screen=document.querySelector('.screen'),cursor=document.querySelector('.playcursor'),reelArea=document.querySelector('.reel-soon')||screen;reelArea.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')cursor.classList.add('visible')});
+reelArea.addEventListener('pointerleave',()=>cursor.classList.remove('visible'));
+window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;cursor.classList.add('tracking');cursor.classList.toggle('visible',reelArea.contains(e.target))});document.documentElement.addEventListener('pointerleave',()=>cursor.classList.remove('tracking','visible'));window.addEventListener('blur',()=>cursor.classList.remove('tracking','visible'));const echoes=[...document.querySelectorAll('.cursor-echo')];let mx=0,my=0,cx=0,cy=0,ready=false;const ep=echoes.map(()=>({x:0,y:0}));window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY;if(!ready){cx=mx;cy=my;ep.forEach(p=>{p.x=mx;p.y=my});ready=true}});function echoFrame(){cx+=(mx-cx)*.72;cy+=(my-cy)*.72;cursor.style.left=cx+'px';cursor.style.top=cy+'px';let x=cx,y=cy;const show=ready&&cursor.classList.contains('tracking')&&!cursor.classList.contains('visible');echoes.forEach((el,i)=>{const p=ep[i];p.x+=(x-p.x)*.58;p.y+=(y-p.y)*.58;el.style.left=p.x+'px';el.style.top=p.y+'px';el.style.transform='translate(-50%,-50%) scale('+[.85,.65,.45][i]+')';el.style.opacity=show?String([.20,.10,.045][i]*Math.min(1,Math.hypot(cx-p.x,cy-p.y)/12)):0;x=p.x;y=p.y});requestAnimationFrame(echoFrame)}requestAnimationFrame(echoFrame);screen.addEventListener('click',()=>{
  const player=document.createElement('iframe');
  player.id='reel';
  player.title=document.documentElement.lang==='ru'?'Шоурил':'Showreel';
@@ -135,7 +135,7 @@ window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;curs
   screen.focus({preventScroll:true});
   if(ready)requestAnimationFrame(()=>{
    cursor.classList.add('tracking');
-   cursor.classList.toggle('visible',screen.contains(document.elementFromPoint(mx,my)));
+   cursor.classList.toggle('visible',reelArea.contains(document.elementFromPoint(mx,my)));
   });
  }
  close.onclick=finish;
