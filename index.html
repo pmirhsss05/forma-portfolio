@@ -7,11 +7,12 @@ At amoCRM, I create animations for Kommo. I also enjoy automating repetitive tas
 .playcursor svg{width:100%;height:100%;opacity:0;transition:opacity .16s}
 .playcursor.visible svg{opacity:1}
 @media (prefers-reduced-motion:no-preference){
-.playcursor.visible #ring{transform-origin:46px 46px;animation:reelTurn 3s .18s infinite}
+.playcursor.visible #ring{transform-origin:46px 46px;animation:reelTurn 3s linear infinite}
 @keyframes reelTurn{
- 0%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.54,0,.6,0)}
- 34%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.4,1,.46,1)}
- 68%,100%{transform:rotate(360deg)}
+ 0%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.54,.03144,.6,.03493)}
+ 34%{transform:rotate(175.2deg);animation-timing-function:cubic-bezier(.4,.96507,.46,.96856)}
+ 68%{transform:rotate(350.4deg)}
+ 100%{transform:rotate(360deg)}
 }
 }
 </style>
