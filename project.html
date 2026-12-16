@@ -51,7 +51,8 @@
 .ny-row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gutter)}
 .ny-row figure{margin:0;overflow:hidden;border-radius:6px}
 .ny-row img{display:block;width:100%;aspect-ratio:var(--ratio);object-fit:cover;border-radius:6px}
-.ny-row figcaption{margin-top:8px}
+.ny-row figcaption{margin-top:8px;overflow-wrap:anywhere}
+.ny-row figure:has(figcaption){border-radius:0}
 .ny-row .boards{aspect-ratio:var(--ratio)}
 .ny-row .boards img{width:102.6%;max-width:none;aspect-ratio:auto;transform:translate(-1.3%,-12.5%)}
 @media(max-width:750px){.ny-row{gap:8px}.postcard #sticky-name{font-size:12px;-webkit-line-clamp:4}.postcard .case-media>h2{padding-top:12px}}
@@ -91,7 +92,18 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  keys.forEach((key,i)=>{
  const f=document.createElement('figure'),a=new Image();a.loading='lazy';a.src='postcard/'+key+'.webp';a.alt=labels[i];f.append(a);
  if(key===56)f.className='boards';
- if(key===76||key===40){const cap=document.createElement('figcaption');if(key===76)cap.textContent='Toronto District School Board';else{const link=bilingual('a',['Watch on YouTube ↗','Смотреть на YouTube ↗']);link.href='https://youtu.be/w5ZRb21fbDA';link.target='_blank';link.rel='noopener';cap.append(link)}f.append(cap)}
+ const credit={
+ 76:['https://scienceworld.scholastic.com/issues/2019-20/031620/crazy-contraption.html','MAGICTORCH · Scholastic Science World'],
+ 40:['https://youtu.be/w5ZRb21fbDA','Kvantorium Polytech · YouTube','Кванториум — Политех · YouTube'],
+ 68:['https://www.behance.net/gallery/105600721/KOTOK-Playthings','KOTOK Playthings · Behance'],
+ 60:['https://www.ameico.co.uk/products/ic-design-bauhaus-era-christmas-ornaments','IC Design · AMEICO']
+ }[key];
+ if(credit){
+ const [url,en,ru=en]=credit,cap=document.createElement('figcaption');
+ const link=bilingual('a',[en+' ↗',ru+' ↗']);
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+ cap.append(link);f.append(cap);
+ }
  g.append(f)
  });m.append(g)}
  heading('Inspired by Rube Goldberg machines, I wanted to build a story around a chain reaction, where one small action sets an entire world in motion','Меня вдохновили машины Голдберга. Захотелось придумать историю, в которой одно маленькое движение запускает целую цепочку событий.');
