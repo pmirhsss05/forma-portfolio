@@ -1,5 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kseniia Denisova: Portfolio</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="design-system.css?v=pager14"><style>
-.arnold :is(.case-main,.case-floating){background:#132a67;color:var(--cream)}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kseniia Denisova: Portfolio</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="design-system.css?v=pager15"><style>
+.arnold{--pager-color:#132a67}
+.arnold :is(.case-main,.case-floating){background:var(--pager-color);color:var(--cream)}
 .arnold .case-main{padding-bottom:8px}
 .arnold .case-floating{border-bottom-color:#fefaf066}
 .project .case-floating{display:grid;grid-template-columns:1fr minmax(0,auto) 1fr}
@@ -16,7 +17,7 @@
 .arnold :is(.case-title,.case-credits){border-color:#fefaf066}
 .arnold .case-intro{padding-bottom:20px}
 .arnold .case-pager.is-open a{color:var(--cream)}
-.arnold .case-pager:not(.is-open) a:hover [aria-hidden]::before{background:#132a67;border-color:var(--cream)}
+
 .arnold .case-media iframe{width:32.0475%;justify-self:center;aspect-ratio:9/16!important;background:#101d44}
 .arnold .case-media>h2{padding:24px 0 16px}
 .arnold .case-media>h2:has(+p){padding-bottom:0}
@@ -34,13 +35,14 @@
 .arnold .case-media>h2{padding-top:12px}
 .arnold .case-intro{padding-bottom:4px}
 }
-.postcard :is(.case-main,.case-floating){background:#0f1446;color:var(--cream)}
+.postcard{--pager-color:#0f1446}
+.postcard :is(.case-main,.case-floating){background:var(--pager-color);color:var(--cream)}
 .postcard .case-main{padding-bottom:8px}
 .postcard .case-floating{border-bottom-color:#fefaf066}
 .postcard :is(.case-title,.case-credits){border-color:#fefaf066}
 .postcard .case-intro{padding-bottom:20px}
 .postcard .case-pager.is-open a{color:var(--cream)}
-.postcard .case-pager:not(.is-open) a:hover [aria-hidden]::before{background:#0f1446;border-color:var(--cream)}
+
 .postcard .case-media>h2{padding:24px 0 16px}
 .postcard .case-media>h2:has(+p){padding-bottom:0}
 .postcard .case-media>p{padding:16px 0}

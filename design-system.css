@@ -166,6 +166,7 @@ figcaption a{display:inline;text-decoration:underline}
  border-radius:50%;font:400 21px/1 Onest,sans-serif;
  position:relative;isolation:isolate;
 }
+.case-pager:not(.is-open) [aria-hidden]{color:var(--pager-color,var(--brown))}
 .case-pager [aria-hidden]::before{content:"";position:absolute;inset:0;border:1px solid currentColor;border-radius:50%;z-index:-1;background:var(--cream);transition:opacity .2s ease}
 .case-pager.is-open [aria-hidden]::before{opacity:0}
 .case-pager.is-open [aria-hidden]{flex:0 0 auto;height:auto;font:inherit}
@@ -184,8 +185,8 @@ figcaption a{display:inline;text-decoration:underline}
 .case-pager.is-open a{transform:none}
 .case-pager.is-open span:not([aria-hidden]){opacity:1;pointer-events:auto;transition:opacity .24s .24s}
 @media(hover:hover){
-.case-pager:not(.is-open) a:hover [aria-hidden]{color:var(--cream)}
-.case-pager:not(.is-open) a:hover [aria-hidden]::before{background:var(--brown);border-color:var(--brown)}
+
+
 .case-pager a:hover{translate:0 -3px}
 }
 
