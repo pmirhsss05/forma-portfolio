@@ -9,8 +9,8 @@ html:has(.reel-view) .screen{visibility:hidden}
 .reel-view.fading button{opacity:0}
 @media(prefers-reduced-motion:reduce){body.index .reel-view{transition:none}}
 .reel-view iframe{width:100%;height:100%;border-radius:0}
-body.index .reel-view button{position:absolute;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));width:46px;height:46px;display:grid;place-items:center;cursor:pointer;background:#151515ba;color:white;border:1px solid #ffffff80;border-radius:50%;font:30px/1 system-ui}
-body.index .reel-view button:hover{background:#fff;color:#222}
+body.index .reel-view button{position:absolute;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));width:46px;height:46px;display:grid;place-items:center;cursor:pointer;background:var(--blue);color:white;border:0;border-radius:50%}
+body.index .reel-view button:hover{background:#fff;color:var(--blue)}
 </style></head><body class="index" id="top"><header><a class="brand" href="#top"><h1 data-ru="Ксения Денисова">Kseniia Denisova</h1></a><nav class="nav"><a href="#about" data-ru="Обо мне">About</a><a class="nav-cv" href="cv.html" data-ru="Резюме">CV</a><a href="#portfolio" data-ru="Портфолио">Portfolio</a><a href="#contact" data-ru="Контакты">Contact</a></nav><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></header><main><section class="hero"><button class="screen" aria-label="Play showreel"><img src="diwali-cover.jpg" alt="" fetchpriority="high"></button><div class="hero-meta"><span data-ru="Моушн-дизайнер / 2D и 3D">Motion designer / 2D &amp; 3D</span></div></section><section id="about" class="about-new"><div><p class="eyebrow" data-ru="Немного обо мне">A little about me</p><h2 data-ru="Привет, я Ксюша!">Hi, I’m Ksenia!</h2><p style="white-space:pre-line" data-ru="Я моушн-дизайнер. Уже три года занимаюсь 2D- и 3D-анимацией. Мне нравится придумывать маленькие миры и оживлять персонажей. Особенно люблю проекты, в которых участвую на всех этапах — от идеи до анимации.
 
 Сейчас я работаю в amoCRM над продуктом Kommo. Часть рутины я автоматизирую в After Effects. Например, для одной страницы сайта нужно было подготовить пять анимаций на пяти языках. Теперь на все 25 роликов уходит на полтора часа меньше.">I’m a motion designer with three years of experience in 2D and 3D animation. I love building little worlds and bringing characters to life, especially when I get to take a project from the first sketch to the final frame.
@@ -74,7 +74,7 @@ window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;curs
  view.setAttribute('aria-modal','true');
  view.setAttribute('aria-label',player.title);
  close.type='button';
- close.textContent='×';
+ close.innerHTML='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5L17 17M17 5L5 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
  close.setAttribute('aria-label',document.documentElement.lang==='ru'?'Закрыть шоурил':'Close showreel');
  const panel=document.createElement('div');
  panel.className='reel-panel';
