@@ -113,3 +113,56 @@ new MutationObserver(()=>queueMicrotask(refresh)).observe(doc.documentElement,{a
 if(!bridge)return;
 bridge.ready({page,groups,nodes,doc,media,apply,edit});
 })();
+
+// Site typography: keep RU/EN prepositions and single letters with the next word.
+// Run after content rendering, including language switches and new project blocks.
+(()=>{
+ try{if(parent!==window && parent.portfolioStudio?.editing)return}catch{}
+ const words=new Set((
+ 'без безо близ благодаря вдоль взамен вместо вне внутри внутрь во возле вокруг вопреки вследствие для до за из изо из-за из-под ко кроме между меж мимо на над надо напротив насчёт насчет об обо около от ото перед передо по под подо после при про против ради со сквозь согласно среди через чрез спустя путём путем относительно навстречу поверх ввиду посредством поодаль позади поперёк поперек накануне посреди включая исключая помимо касательно подобно '+
+ 'about above across after against along alongside amid amongst among around as at before behind below beneath beside besides between beyond by despite down during except for from in inside into like near of off on onto opposite out outside over past per since through throughout till to toward towards under underneath unlike until up upon via with within without plus versus including regarding following'
+ ).split(' '));
+ const pattern=/(?<=^|[\s([{«“„"'‘—–/])([\p{L}]+(?:[-‑][\p{L}]+)?)([ \t]+)(?=[^\s.,;:!?)}\]»])/gu;
+ const skip='script,style,svg,noscript,textarea,input,select,pre,code,[contenteditable],.playcursor';
+ function format(root){
+  if(root.closest(skip))return;
+  let run=[],str='';
+  function flush(){
+   if(run.length){
+    const spaces=new Set();
+    for(const m of str.matchAll(pattern)){
+     if(m[1].length===1||words.has(m[1].toLowerCase().replace('‑','-')))
+      spaces.add(m.index+m[0].length-m[2].length);
+    }
+    for(const [node,start] of run){
+     const result=node.data.replace(/[ \t]+/g,(gap,i)=>spaces.has(start+i)?'\u00a0':gap);
+     if(node.data!==result)node.data=result;
+    }
+    run=[];str='';
+   }
+  }
+  function visit(el){
+   for(const n of el.childNodes){
+    if(n.nodeType===3){run.push([n,str.length]);str+=n.data}
+    else if(n.nodeType===1){
+     if(n.matches(skip+',br,img,video,iframe')){flush();continue}
+     if(!n.matches('.locale-copy')&&n.matches('b,strong,i,em,u,mark,span,a,small,sup,sub'))visit(n);
+     else{flush();visit(n);flush()}
+    }
+   }
+  }
+  visit(root);flush()
+ }
+ const observer=new MutationObserver(records=>{
+  const roots=new Set();
+  for(const {target} of records){
+   const el=target.nodeType===3?target.parentElement:target;
+   if(el?.isConnected)roots.add(el.closest('p,h1,h2,h3,h4,h5,h6,li,figcaption,button,div,section,article,nav,header,footer')||el)
+  }
+  observer.disconnect();
+  roots.forEach(format);
+  watch()
+ });
+ function watch(){observer.observe(document.body,{subtree:true,childList:true,characterData:true})}
+ format(document.body);watch()
+})();
