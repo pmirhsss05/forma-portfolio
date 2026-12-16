@@ -61,7 +61,7 @@ function storage(action,slot='visual-v1'){
 }
 const frame=$('stage'),historyStack=[],fileURLs=new Map();
 let ctx,selected,activeBlock,dirty=false,afterLoad,uploadKey,saveQueue=Promise.resolve();
-const names=['Kommo Night 2025','Arnold and Helga','New Year Postcard','What is pollinosis?','Moscow Postamat','Kommo — Motion Design'];
+const names=["Kommo night 2025","3D video “Arnold and Helga”","Animated card “New Year's Fair”","Explainer “What is pollinosis?”","Moscow postamat","Kommo — Motion Design"];
 function openStudio(info){
  
  document.body.classList.add('open');
