@@ -98,6 +98,10 @@ html[lang=en] .project .lang [data-lang=en],html[lang=ru] .project .lang [data-l
 .pm-grid video{object-fit:cover}
 .pm-lead{position:relative}
 .postamat .pm-lead iframe{height:100%;aspect-ratio:9/16;pointer-events:none}
+.kn-loop{display:block;aspect-ratio:20/7}
+.pm-hit::before,.pm-hit::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.pm-hit::before{width:56px;height:56px;border-radius:50%;background:#89b9ce}
+.pm-hit::after{width:16px;height:18px;background:var(--cream);clip-path:polygon(0 0,100% 50%,0 100%);margin-left:2px}
 .pm-hit{position:absolute;inset:0;width:100%;height:100%;transform:none!important}
 .pm-dialog video[hidden]{display:none}
 .pm-dialog iframe{animation:pm-open .32s ease-out;width:min(94vw,calc(85dvh * var(--film-ratio,9/16)));aspect-ratio:var(--film-ratio,9/16);background:black}
@@ -209,7 +213,12 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  copy('Approved on paper, built in 3D','От эскизов к 3D-анимации','h2');
  m.append(bilingual('p',['I recreated the storyboard digitally for approval. I modeled and animated some scenes entirely in Blender and animated others in After Effects. Then I brought everything together in After Effects and timed each scene to the music','Для согласования я перенесла раскадровку в цифровой формат. Часть сцен целиком собрала и анимировала в Blender, остальные анимировала в After Effects. Там же я смонтировала ролик и подогнала смену кадров под музыку'],'mechanism-note'));
  for(let i=0;i<3;i++){
-  const img=new Image();img.src='night/still'+i+'.jpg';img.alt=['Você cria','Juntos','Esta noite'][i];img.loading='lazy';m.append(img);
+  const loop=element('video','kn-loop');
+  loop.defaultMuted=loop.muted=loop.loop=loop.playsInline=loop.autoplay=true;
+  loop.poster='night/still'+i+'.jpg';
+  loop.src='night/loop'+(i+2)+'.mp4';
+  loop.setAttribute('aria-label',['Você cria','Juntos','Esta noite'][i]);
+  m.append(loop);
  }
  copy('Filmed by the audience as it played','Так выглядело открытие из зала','h2');
  const hall=element('video','kn-hall');
@@ -256,7 +265,7 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  }
  copy('Content for the service was created across several formats: short motion videos for its Telegram channel and for ads in other channels, animated and static posters for billboards and outdoor advertising, visuals for articles on Mos.ru and for channel posts, presentations, souvenirs, stickers and emoji','Для сервиса я делала короткие ролики для Telegram и рекламы в других каналах, статичные и анимированные плакаты для наружной рекламы, иллюстрации для статей на mos.ru и постов, презентации, сувениры, стикеры и эмодзи');
  const hero=element('div','pm-lead'),baseURL='https://player.vimeo.com/video/1069138898?h=1b2f0aab74&autoplay=1&playsinline=1&autopause=0';
- const preview=asset('v:1069138898?h=1b2f0aab74&autoplay=1&playsinline=1&autopause=0&background=1&muted=1&loop=1');
+ const preview=asset('v:1069138898?h=1b2f0aab74&autoplay=0&playsinline=1&controls=0&muted=1&title=0&byline=0&portrait=0');
  preview.referrerPolicy="strict-origin-when-cross-origin";preview.tabIndex=-1;preview.setAttribute('aria-hidden','true');
  const openFilm=element('button','pm-hit');openFilm.setAttribute('aria-label','Бери заряд! / Beri Zaryad!');
  hero.append(preview,openFilm);
