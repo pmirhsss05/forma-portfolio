@@ -77,7 +77,42 @@
 @media(max-width:359px){
  .case-media .case-copy.accent{font-size:8.9vw}
 }
-</style><style>.case-tags[data-year]::after{content:attr(data-year);padding:8px 12px;border-radius:100px;background:var(--arrow-ink,var(--brown));color:var(--pager-color,var(--cream))}</style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=studio1"></script><script>const projects=[['Kommo night 2025','Kommo Night 2025','kommo-night-stage.webp','#e4dff5','#38265e','Motion design / 2D / 3D'],['3D video “Arnold and Helga”','3D-ролик «Арнольд и Хельга»','Cover Arnold and Helga.jpg','#f8e0b8','#542916','Animation / 3D'],["Animated card “New Year's Fair”",'Анимационная открытка «Новогодняя ярмарка»','Cover New year card.jpg','#010319','#ffc5a6','Animation / 3D'],['Explainer “What is pollinosis?”','Эксплейнер «Что такое поллиноз?»','Cover Polinosis.jpg','#e5ebd0','#354b30','Animation / 2D'],['Moscow postamat','Московский постамат','Cover Postamat.jpg','#e3e5f4','#30345c','Motion design / 2D / 3D'],['Kommo — Motion Design','Моушн-дизайн для Kommo','Cover Kommo.jpg','#e4dff5','#38265e','Motion design / 2D / 3D']];const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
+</style><style>.case-tags[data-year]::after{content:attr(data-year);padding:8px 12px;border-radius:100px;background:var(--arrow-ink,var(--brown));color:var(--pager-color,var(--cream))}</style><style>
+.postamat{--pager-color:#bc1958}
+.postamat .case-main,.postamat .case-floating{--arrow-ink:var(--cream);color:var(--cream);background:linear-gradient(#c52563,#57001e)}
+.postamat .case-floating{background:#c52563;border-color:#fefaf066}
+.postamat .case-tags[data-year]::after{color:#bc1958}
+.postamat :is(.case-title,.case-credits){border-color:#fefaf066}
+.postamat .case-credits{margin:24px 0 0}
+.postamat .case-credits>*{font-weight:400}
+.postamat .case-media>h2{padding-bottom:0}
+.postamat .case-media>h2+p{padding-top:0}
+.pm-row{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--gutter)}
+.pm-stack{display:grid;grid-template-rows:1fr 1fr;gap:var(--gutter);grid-column:span 2}
+.pm-clip{position:relative;overflow:hidden;border-radius:8px;width:100%;height:100%;background:transparent}
+.pm-clip video{pointer-events:none;position:absolute;inset:0;height:100%;object-fit:contain}
+.pm-lead{width:min(100%,432px);justify-self:center;aspect-ratio:9/16}
+.pm-grid{grid-template-columns:1fr 1fr .765fr .765fr;aspect-ratio:2.02}
+.pm-lead{position:relative}
+.postamat .pm-lead iframe{height:100%;aspect-ratio:9/16;pointer-events:none}
+.pm-hit{position:absolute;inset:0;width:100%;height:100%;transform:none!important}
+.pm-dialog video[hidden]{display:none}
+.pm-dialog iframe{animation:pm-open .32s ease-out;width:min(94vw,calc(85dvh * var(--film-ratio,9/16)));aspect-ratio:var(--film-ratio,9/16);background:black}
+.pm-clip:hover,.pm-close:hover{transform:none!important}
+.pm-squares .pm-clip{aspect-ratio:1}
+.pm-photos{--n:6}
+.pm-dialog{width:fit-content;height:fit-content;position:fixed;inset:0;margin:auto;padding:0;border:none;background:none;max-width:none;max-height:none;overflow:visible}
+.pm-dialog::backdrop{background:rgba(9,7,6,.8)}
+.pm-dialog video{width:min(94vw,calc(85dvh * var(--ratio)));height:auto;aspect-ratio:var(--ratio);background:black;animation:pm-open .32s ease-out}
+.pm-close{position:fixed;right:16px;top:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:var(--cream);padding:0}
+html:has(.pm-dialog[open]){overflow:hidden}
+body:has(.pm-dialog[open]) .case-dot{display:none}
+body.project .pm-dialog,body.project .pm-dialog *{cursor:auto!important}
+body.project .pm-dialog button{cursor:pointer!important}
+@keyframes pm-open{from{transform:scale(.91);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pm-dialog :is(video,iframe){animation:none}}
+@media(max-width:750px){.pm-row,.pm-stack{gap:8px}.pm-photos{--n:3}.pm-lead{width:75%}.pm-grid{aspect-ratio:auto;grid-template-columns:1fr 1fr}.pm-grid>.pm-clip{width:100%;justify-self:center;aspect-ratio:9/16}.pm-stack{grid-column:span 2}.pm-stack .pm-clip{aspect-ratio:16/9}}
+</style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=studio1"></script><script>const projects=[['Kommo night 2025','Kommo Night 2025','kommo-night-stage.webp','#e4dff5','#38265e','Motion design / 2D / 3D'],['3D video “Arnold and Helga”','3D-ролик «Арнольд и Хельга»','Cover Arnold and Helga.jpg','#f8e0b8','#542916','Animation / 3D'],["Animated card “New Year's Fair”",'Анимационная открытка «Новогодняя ярмарка»','Cover New year card.jpg','#010319','#ffc5a6','Animation / 3D'],['Explainer “What is pollinosis?”','Эксплейнер «Что такое поллиноз?»','Cover Polinosis.jpg','#e5ebd0','#354b30','Animation / 2D'],['Content for Moscow Postamat','Контент для «Московского постамата»','Cover Postamat.jpg','#bc1958','#fefaf0','Animation / 3D'],['Kommo — Motion Design','Моушн-дизайн для Kommo','Cover Kommo.jpg','#e4dff5','#38265e','Motion design / 2D / 3D']];const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
 if(preview)portfolioData.push(JSON.parse(preview));
 for(const entry of portfolioData)projects.push([entry.name,entry.name,entry.cover,'#fefaf0','#542916',entry.tags.join(' / ')]);
 const id=preview?projects.length-1:Math.max(0,Math.min(projects.length-1,Math.trunc(Number(new URLSearchParams(location.search).get('id'))||0))),p=projects[id],order=[...portfolioData.map((_,i)=>6+i).reverse(),1,2,0,3,4,5];
@@ -104,7 +139,71 @@ const cases={
 };const c=cases[id],desc=document.querySelector('#description');desc.classList.add('case-copy');const m=document.createElement('section');m.className='case-media rebuilt-case';desc.closest('.case-intro').after(m);
 const bilingual=(tag,pair,cls='')=>{const e=document.createElement(tag);e.className=cls;e.dataset.caseEn=pair[0];e.dataset.caseRu=pair[1];return e};
 function asset(f){if(/^[vky]:/.test(f)){const e=document.createElement('iframe');e.loading='lazy';e.src=({v:'https://player.vimeo.com/video/',k:'https://kinescope.io/embed/',y:'https://www.youtube-nocookie.com/embed/'})[f[0]]+f.slice(2);e.title='Project video';e.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';e.allowFullscreen=true;return e}const e=document.createElement('img');e.loading='lazy';e.alt='Project artwork';e.addEventListener('error',()=>{if(e.src.includes('/source/'))e.src=e.src.replace('/source/','/disp/');else if(e.src.includes('/max_1200_webp/'))e.src=e.src.replace('/max_1200_webp/','/disp/')},{once:true});e.src='https://mir-s3-cdn-cf.behance.net/project_modules/'+(f.endsWith('.gif')?'source/':'max_1200_webp/')+f;return e}
-const stories={"0":[["The opening film played on the big screen at Kommo Night in Brazil. I wanted to set the mood and draw the audience in from the first beat","Этот ролик показали на большом экране в самом начале вечера. Мне хотелось с первых же тактов музыки захватить внимание зрителей"],["Individual motion fragments reveal how the visual language works beyond a single frame","Вот несколько фрагментов, в которых хорошо видно, как движение в кадре совпадает с ритмом музыки"]],"3":[["The challenge was to explain a medical topic in an accessible visual language without losing its meaning. I consulted a doctor during development","Я хотела простыми словами объяснить, что происходит в организме при аллергии. Чтобы всё было точно, я консультировалась с врачом"],["Characters make the symptoms recognizable and give the viewer a human point of entry into the explanation","На примере героев я показала, как проявляется поллиноз"],["The city metaphor turns invisible processes into a world that can be explored through animation","В моём городе у каждой клетки своя роль. Одни ведут разведку, другие стоят на страже"]],"4":[["The social media materials bring the service into everyday situations through a recognizable visual language","В постах я показывала, как москвичи пользуются постаматами в повседневной жизни"],["Stickers and emoji extend that language into smaller, expressive formats for digital communication","Для переписки в Telegram я сделала набор стикеров и эмодзи"],["Animation adds movement to the same visual world and makes it suitable for different communication channels","Для соцсетей и рекламы я делала короткие анимационные ролики"]],"5":[["For the AI Agent rebrand, I created all the animations in the new visual style. They show how the assistant helps teams sell faster, turn more chats into deals and handle a growing customer base","После ребрендинга AI Agent я сделала все анимации для новой главной страницы Kommo. В них показала, как с помощью AI Agent можно общаться с большим числом клиентов и быстрее заключать сделки"],["In What’s New in Kommo, I used animation to walk users through new CRM features and improvements. I prepared each release in English, Portuguese, Spanish, Turkish and Indonesian, adapting the same visual story to horizontal YouTube videos and vertical Instagram clips","В серии «Что нового в Kommo» я показывала, как пользоваться новыми функциями CRM. Каждый выпуск выходил на пяти языках — английском, португальском, испанском, турецком и индонезийском. Для YouTube я готовила горизонтальную версию, для Instagram — вертикальную"]]};const restored={"1":[[],[],["3ce369226105459.68471da450d7b.png","b16371226105459.68471da450749.png"]],"5":[["f248cc232388243.69e25d82274af.png","c6d473232388243.69e25d822922e.png","e7aad9232388243.69e25d82299d0.png"],["83c7a9232388243.6962835ed937c.gif"]]};if(id===3){
+const stories={"0":[["The opening film played on the big screen at Kommo Night in Brazil. I wanted to set the mood and draw the audience in from the first beat","Этот ролик показали на большом экране в самом начале вечера. Мне хотелось с первых же тактов музыки захватить внимание зрителей"],["Individual motion fragments reveal how the visual language works beyond a single frame","Вот несколько фрагментов, в которых хорошо видно, как движение в кадре совпадает с ритмом музыки"]],"3":[["The challenge was to explain a medical topic in an accessible visual language without losing its meaning. I consulted a doctor during development","Я хотела простыми словами объяснить, что происходит в организме при аллергии. Чтобы всё было точно, я консультировалась с врачом"],["Characters make the symptoms recognizable and give the viewer a human point of entry into the explanation","На примере героев я показала, как проявляется поллиноз"],["The city metaphor turns invisible processes into a world that can be explored through animation","В моём городе у каждой клетки своя роль. Одни ведут разведку, другие стоят на страже"]],"4":[["The social media materials bring the service into everyday situations through a recognizable visual language","В постах я показывала, как москвичи пользуются постаматами в повседневной жизни"],["Stickers and emoji extend that language into smaller, expressive formats for digital communication","Для переписки в Telegram я сделала набор стикеров и эмодзи"],["Animation adds movement to the same visual world and makes it suitable for different communication channels","Для соцсетей и рекламы я делала короткие анимационные ролики"]],"5":[["For the AI Agent rebrand, I created all the animations in the new visual style. They show how the assistant helps teams sell faster, turn more chats into deals and handle a growing customer base","После ребрендинга AI Agent я сделала все анимации для новой главной страницы Kommo. В них показала, как с помощью AI Agent можно общаться с большим числом клиентов и быстрее заключать сделки"],["In What’s New in Kommo, I used animation to walk users through new CRM features and improvements. I prepared each release in English, Portuguese, Spanish, Turkish and Indonesian, adapting the same visual story to horizontal YouTube videos and vertical Instagram clips","В серии «Что нового в Kommo» я показывала, как пользоваться новыми функциями CRM. Каждый выпуск выходил на пяти языках — английском, португальском, испанском, турецком и индонезийском. Для YouTube я готовила горизонтальную версию, для Instagram — вертикальную"]]};const restored={"1":[[],[],["3ce369226105459.68471da450d7b.png","b16371226105459.68471da450749.png"]],"5":[["f248cc232388243.69e25d82274af.png","c6d473232388243.69e25d822922e.png","e7aad9232388243.69e25d82299d0.png"],["83c7a9232388243.6962835ed937c.gif"]]};if(id===4){
+ document.body.classList.add('postamat');
+ c.intro=['Moscow Postamat is a contactless delivery service: parcel lockers placed in building entrances and on city streets let people pick up their orders at any time','«Московский постамат» — сервис бесконтактной доставки. Заказ можно забрать в любое время в постамате у дома или прямо в подъезде'];
+ c.role=['Motion design, 3D animation, illustration, sticker and emoji design. All content was created by me','Я сама создала все материалы проекта — от иллюстраций, стикеров и эмодзи до 3D-анимации и моушн-дизайна'];
+ const copy=(en,ru)=>m.append(bilingual('p',[en,ru],'case-copy'));
+ const heading=(en,ru)=>m.append(bilingual('h2',[en,ru]));
+ const pic=(file,alt)=>{const img=new Image();img.src='postamat/'+file+'.webp';img.alt=alt;img.loading='lazy';return img};
+ const gallery=(cls,...children)=>{const g=element('div',cls);g.append(...children);return g};
+ const dialog=document.createElement('dialog'),player=document.createElement('video'),close=element('button','pm-close');
+ dialog.className='pm-dialog';player.controls=true;player.playsInline=true;
+ close.innerHTML='<svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5L17 17M17 5L5 17"/></svg>';
+ dialog.append(player,close);document.body.append(dialog);
+ const visible=new Set();
+ const resume=()=>{if(!dialog.open&&!document.hidden)visible.forEach(v=>v.play().catch(()=>{}))};
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){const v=entry.target;if(entry.isIntersecting)visible.add(v);else{visible.delete(v);v.pause()}}
+  resume()
+ });
+ document.addEventListener('visibilitychange',resume);
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dialog.close()}});
+ dialog.onclose=()=>{player.pause();player.removeAttribute('src');player.load();resume()};
+ close.onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+ function clip(key,ratio,lead=false){
+  const btn=element('button','pm-clip'+(lead?' pm-lead':'')),v=document.createElement('video');
+  v.defaultMuted=v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.src='postamat/IMG_'+key+'.mp4';
+  btn.append(v);observer.observe(v);
+  const ru=()=>document.documentElement.lang==='ru';
+  const label=()=>btn.setAttribute('aria-label',(ru()?'Открыть видео ':'Open video ')+key);
+  label();new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  btn.onclick=()=>{
+   visible.forEach(el=>el.pause());
+   close.setAttribute('aria-label',ru()?'Закрыть видео':'Close video');
+   player.style.setProperty('--ratio',ratio);player.src=v.src;player.muted=false;player.volume=1;
+   dialog.showModal();player.play().catch(()=>{})
+  };return btn
+ }
+ copy('Content for the service was created across several formats: short motion videos for its Telegram channel and for ads in other channels, animated and static posters for billboards and outdoor advertising, visuals for articles on Mos.ru and for channel posts, presentations, souvenirs, stickers and emoji','Для сервиса я делала короткие ролики для Telegram и рекламы в других каналах, статичные и анимированные плакаты для наружной рекламы, иллюстрации для статей на mos.ru и постов, презентации, сувениры, стикеры и эмодзи');
+ const hero=element('div','pm-lead'),baseURL='https://player.vimeo.com/video/1069138898?h=1b2f0aab74&autoplay=1&playsinline=1&autopause=0';
+ const preview=asset('v:1069138898?h=1b2f0aab74&autoplay=1&playsinline=1&autopause=0&background=1&muted=1&loop=1');
+ preview.referrerPolicy="strict-origin-when-cross-origin";preview.tabIndex=-1;preview.setAttribute('aria-hidden','true');
+ const openFilm=element('button','pm-hit');openFilm.setAttribute('aria-label','Бери заряд! / Beri Zaryad!');
+ hero.append(preview,openFilm);
+ new MutationObserver(()=>{
+  const ratio=preview.style.aspectRatio;
+  if(ratio){hero.style.aspectRatio=ratio;dialog.style.setProperty('--film-ratio',ratio);if(preview.clientWidth>preview.clientHeight)hero.style.width='100%'}
+ }).observe(preview,{attributes:true,attributeFilter:['style']});m.append(hero);
+ openFilm.onclick=()=>{
+  visible.forEach(v=>v.pause());
+  const full=document.createElement('iframe');
+  full.referrerPolicy=preview.referrerPolicy;full.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';full.allowFullscreen=true;
+  full.title='Бери заряд! / Beri Zaryad!';full.src=baseURL+'&muted=0&controls=1';
+  close.setAttribute('aria-label',document.documentElement.lang==='ru'?'Закрыть видео':'Close video');
+  player.hidden=true;dialog.prepend(full);dialog.showModal();close.focus();
+ };
+ dialog.addEventListener('close',()=>{dialog.querySelector('iframe')?.remove();player.hidden=false});
+ heading('Lockers that charge your gadgets, told in one bright video','Как зарядить телефон у постамата');
+ copy('A video was made to announce the partnership between Moscow Postamat and Beri Zaryad!, which brought phone charging to the lockers. It had to be vivid, modern and technological, and to catch the eye of subscribers of popular news Telegram channels','Благодаря партнёрству с сервисом «Бери заряд!» у постаматов можно зарядить телефон. Чтобы рассказать об этом в новостных Telegram-каналах, я сделала яркий ролик, который сразу привлекает внимание в ленте');
+ m.append(gallery('pm-row pm-photos',...['1','2','3','3-1','1-1','2-1'].map(k=>pic('Comp_1034_'+k+'.png','Moscow Postamat × Бери заряд!'))));
+ heading('Short videos for a busy feed','Короткие ролики для ленты');
+ copy('More videos were produced for the channel and for ads, each one designed to read in a few seconds','Для канала и рекламных публикаций я сделала ещё несколько роликов. В каждом идею можно уловить за пару секунд');
+ m.append(gallery('pm-row pm-grid',clip('2206',9/16),clip('8779',9/16),gallery('pm-stack',clip('8463',16/9),clip('8907',16/9))),gallery('pm-row pm-squares',...['0518','1957','9814'].map(k=>clip(k,1))));
+ heading('A friendly face for a parcel locker','Посылка с характером');
+ copy('Stickers make the locker feel welcoming and human. A character-parcel was drawn with a full range of moods, from laughing to crying. Emoji were designed for the channel’s posts: numbers, punctuation and short labels like “free”, “safe” and “comfortable”','Для стикеров я придумала персонажа — посылку, которая смеётся, грустит и даже плачет. Для постов в Telegram нарисовала эмодзи с цифрами, знаками препинания и короткими подписями «бесплатно», «безопасно» и «удобно»');
+ m.append(pic('Frame_16.jpg','Telegram · Moscow Postamat'));
+}else if(id===3){
  document.body.classList.add('pollinosis');
  const film=document.createElement('iframe');
  film.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';film.allowFullscreen=true;
@@ -248,7 +347,7 @@ if(f.startsWith('f248cc')){
 }
 if(/^[vky]:/.test(f)){group=null;m.append(asset(f))}else{if(!group||group.children.length===(files.length===3||files.length===6?3:2)){group=document.createElement('div');group.className='case-media-grid';m.append(group)}group.append(asset(f))}}}
 m.querySelectorAll('.case-media-grid').forEach((g,i)=>{if(g.children.length===1){g.replaceWith(g.firstElementChild)}else{g.classList.add('story-pair');if(g.children.length===3)g.classList.add('story-triple')}});if(id===0){m.querySelectorAll('.story-pair').forEach(g=>g.replaceWith(...g.children));m.querySelectorAll('img').forEach(e=>{e.addEventListener('error',()=>{e.src=e.src.replace('/source/','/disp/')},{once:true})});}if(c.role){const credits=document.createElement('div');credits.className='case-credits';credits.append(bilingual('div',['My role','Моя роль']),bilingual('div',c.role));
-const software={3:'Adobe Illustrator, After Effects, ElevenLabs, Manus',2:'Blender, After Effects',1:'Blender, After Effects',5:'After Effects'}[id];
+const software={4:'After Effects, Blender, Illustrator, Procreate',3:'Adobe Illustrator, After Effects, ElevenLabs, Manus',2:'Blender, After Effects',1:'Blender, After Effects',5:'After Effects'}[id];
 if(software){const tools=document.createElement('div');tools.textContent=software;credits.append(bilingual('div',['Software','Программы']),tools)}
 m.append(credits)}
 function updateExtra(){const l=document.documentElement.lang==='ru';desc.textContent=c.intro[l?1:0];m.querySelectorAll('[data-case-en]').forEach(e=>e.textContent=l?e.dataset.caseRu:e.dataset.caseEn)}updateExtra();new MutationObserver(updateExtra).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
