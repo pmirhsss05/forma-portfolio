@@ -148,7 +148,7 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  c.role=['Motion design, 3D animation, illustration, sticker and emoji design. All content was created by me','Я сама создала все материалы проекта — от иллюстраций, стикеров и эмодзи до 3D-анимации и моушн-дизайна'];
  const copy=(en,ru)=>m.append(bilingual('p',[en,ru],'case-copy'));
  const heading=(en,ru)=>m.append(bilingual('h2',[en,ru]));
- const pic=(file,alt)=>{const img=new Image();img.src='postamat/'+file+'.webp';img.alt=alt;img.loading='lazy';return img};
+ const pic=(file,alt)=>{const img=new Image();img.src='postamat/'+file;img.alt=alt;img.loading='lazy';return img};
  const gallery=(cls,...children)=>{const g=element('div',cls);g.append(...children);return g};
  const dialog=document.createElement('dialog'),player=document.createElement('video'),close=element('button','pm-close');
  dialog.className='pm-dialog';player.controls=true;player.playsInline=true;
@@ -199,13 +199,13 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  dialog.addEventListener('close',()=>{dialog.querySelector('iframe')?.remove();player.hidden=false});
  heading('Lockers that charge your gadgets, told in one bright video','Как зарядить телефон у постамата');
  copy('A video was made to announce the partnership between Moscow Postamat and Beri Zaryad!, which brought phone charging to the lockers. It had to be vivid, modern and technological, and to catch the eye of subscribers of popular news Telegram channels','Благодаря партнёрству с сервисом «Бери заряд!» у постаматов можно зарядить телефон. Чтобы рассказать об этом в новостных Telegram-каналах, я сделала яркий ролик, который сразу привлекает внимание в ленте');
- m.append(gallery('pm-row pm-photos',...['1','2','3','3-1','1-1','2-1'].map(k=>pic('Comp_1034_'+k+'.png','Moscow Postamat × Бери заряд!'))));
+ m.append(gallery('pm-row pm-photos',...['1','2','3','3-1','1-1','2-1'].map(k=>pic('Comp_1034_'+k+'.png.webp','Moscow Postamat × Бери заряд!'))));
  heading('Short videos for a busy feed','Короткие ролики для ленты');
  copy('More videos were produced for the channel and for ads, each one designed to read in a few seconds','Для канала и рекламных публикаций я сделала ещё несколько роликов. В каждом идею можно уловить за пару секунд');
  m.append(gallery('pm-row pm-grid',clip('2206',9/16),gallery('pm-stack',clip('8463',16/9),clip('8907',16/9))),gallery('pm-row pm-squares',...['0518','1957','9814'].map(k=>clip(k,1))));
  heading('A friendly face for a parcel locker','Посылка с характером');
  copy('Stickers make the locker feel welcoming and human. A character-parcel was drawn with a full range of moods, from laughing to crying. Emoji were designed for the channel’s posts: numbers, punctuation and short labels like “free”, “safe” and “comfortable”','Для стикеров я придумала персонажа — посылку, которая смеётся, грустит и даже плачет. Для постов в Telegram нарисовала эмодзи с цифрами, знаками препинания и короткими подписями «бесплатно», «безопасно» и «удобно»');
- m.append(pic('Frame_16.jpg','Telegram · Moscow Postamat'));
+ m.append(pic('stickers.png','Telegram · Moscow Postamat'));
 }else if(id===3){
  document.body.classList.add('pollinosis');
  const film=document.createElement('iframe');
