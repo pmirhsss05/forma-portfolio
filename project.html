@@ -94,7 +94,8 @@ html[lang=en] .project .lang [data-lang=en],html[lang=ru] .project .lang [data-l
 .pm-clip{position:relative;overflow:hidden;border-radius:8px;width:100%;height:100%;background:transparent}
 .pm-clip video{pointer-events:none;position:absolute;inset:0;height:100%;object-fit:contain}
 .pm-lead{width:min(100%,432px);justify-self:center;aspect-ratio:9/16}
-.pm-grid{grid-template-columns:1fr 1fr .765fr .765fr;aspect-ratio:2.02}
+.pm-grid>.pm-clip{height:auto;aspect-ratio:9/16;align-self:start}
+.pm-grid video{object-fit:cover}
 .pm-lead{position:relative}
 .postamat .pm-lead iframe{height:100%;aspect-ratio:9/16;pointer-events:none}
 .pm-hit{position:absolute;inset:0;width:100%;height:100%;transform:none!important}
@@ -113,7 +114,7 @@ body.project .pm-dialog,body.project .pm-dialog *{cursor:auto!important}
 body.project .pm-dialog button{cursor:pointer!important}
 @keyframes pm-open{from{transform:scale(.91);opacity:0}}
 @media(prefers-reduced-motion:reduce){.pm-dialog :is(video,iframe){animation:none}}
-@media(max-width:750px){.pm-row,.pm-stack{gap:8px}.pm-photos{--n:3}.pm-lead{width:75%}.pm-grid{aspect-ratio:auto;grid-template-columns:1fr 1fr}.pm-grid>.pm-clip{width:100%;justify-self:center;aspect-ratio:9/16}.pm-stack{grid-column:span 2}.pm-stack .pm-clip{aspect-ratio:16/9}}
+@media(max-width:750px){.pm-row,.pm-stack{gap:8px}.pm-photos{--n:3}.pm-lead{width:75%}}
 </style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=studio1"></script><script>const projects=[['Kommo night 2025','Kommo Night 2025','kommo-night-stage.webp','#e4dff5','#38265e','Motion design / 2D / 3D'],['3D video “Arnold and Helga”','3D-ролик «Арнольд и Хельга»','Cover Arnold and Helga.jpg','#f8e0b8','#542916','Animation / 3D'],["Animated card “New Year's Fair”",'Анимационная открытка «Новогодняя ярмарка»','Cover New year card.jpg','#010319','#ffc5a6','Animation / 3D'],['Explainer “What is pollinosis?”','Эксплейнер «Что такое поллиноз?»','Cover Polinosis.jpg','#e5ebd0','#354b30','Animation / 2D'],['Content for Moscow Postamat','Контент для «Московского постамата»','Cover Postamat.jpg','#bc1958','#fefaf0','Animation / 3D'],['Kommo — Motion Design','Моушн-дизайн для Kommo','Cover Kommo.jpg','#e4dff5','#38265e','Motion design / 2D / 3D']];const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
 if(preview)portfolioData.push(JSON.parse(preview));
 for(const entry of portfolioData)projects.push([entry.name,entry.name,entry.cover,'#fefaf0','#542916',entry.tags.join(' / ')]);
@@ -201,7 +202,7 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  m.append(gallery('pm-row pm-photos',...['1','2','3','3-1','1-1','2-1'].map(k=>pic('Comp_1034_'+k+'.png','Moscow Postamat × Бери заряд!'))));
  heading('Short videos for a busy feed','Короткие ролики для ленты');
  copy('More videos were produced for the channel and for ads, each one designed to read in a few seconds','Для канала и рекламных публикаций я сделала ещё несколько роликов. В каждом идею можно уловить за пару секунд');
- m.append(gallery('pm-row pm-grid',clip('2206',9/16),clip('8779',9/16),gallery('pm-stack',clip('8463',16/9),clip('8907',16/9))),gallery('pm-row pm-squares',...['0518','1957','9814'].map(k=>clip(k,1))));
+ m.append(gallery('pm-row pm-grid',clip('2206',9/16),gallery('pm-stack',clip('8463',16/9),clip('8907',16/9))),gallery('pm-row pm-squares',...['0518','1957','9814'].map(k=>clip(k,1))));
  heading('A friendly face for a parcel locker','Посылка с характером');
  copy('Stickers make the locker feel welcoming and human. A character-parcel was drawn with a full range of moods, from laughing to crying. Emoji were designed for the channel’s posts: numbers, punctuation and short labels like “free”, “safe” and “comfortable”','Для стикеров я придумала персонажа — посылку, которая смеётся, грустит и даже плачет. Для постов в Telegram нарисовала эмодзи с цифрами, знаками препинания и короткими подписями «бесплатно», «безопасно» и «удобно»');
  m.append(pic('Frame_16.jpg','Telegram · Moscow Postamat'));
