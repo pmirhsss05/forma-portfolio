@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kseniia Denisova: Portfolio</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="design-system.css?v=pills17"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kseniia Denisova: Portfolio</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="design-system.css?v=pills18"><style>
 .arnold{--pager-color:#132a67}
 .arnold :is(.case-main,.case-floating){--arrow-ink:var(--cream);background:var(--pager-color);color:var(--arrow-ink)}
 .arnold .case-main{padding-bottom:8px}
@@ -489,5 +489,19 @@ for(const frame of document.querySelectorAll('.case-media iframe[src^="https://p
  players.set(frame.contentWindow,{frame,measure});
  frame.addEventListener('load',measure);
  measure();
+}
+</script><script>
+{
+ const nav=document.querySelector('.case-pager');
+ const links=[...nav.querySelectorAll('a')];
+ const center=()=>{
+  const free=nav.clientWidth-links.reduce((sum,a)=>sum+a.offsetWidth,0)-10;
+  nav.style.setProperty('--shift',Math.max(0,free/2)+'px');
+ };
+ center();
+ const sizes=new ResizeObserver(center);
+ for(const node of [nav,...links])sizes.observe(node);
+ new IntersectionObserver(([entry])=>nav.classList.toggle('is-open',entry.isIntersecting),
+  {rootMargin:'0px 0px 32px 0px'}).observe(document.querySelector('footer#contact'));
 }
 </script><script src="visual.js?v=3"></script></body></html>

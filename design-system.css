@@ -151,7 +151,7 @@ figcaption a{display:inline;text-decoration:underline}
 }
 .case-main .case-pager{
  position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:12;
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+ display:flex;justify-content:space-between;align-items:center;
  min-height:56px;pointer-events:none;
 }
 .case-pager{
@@ -164,13 +164,23 @@ figcaption a{display:inline;text-decoration:underline}
  pointer-events:auto;text-align:right;text-decoration:none;font:inherit;
  color:var(--pill-ink);background:var(--pill-bg);border:1px solid var(--pill-ink);
  padding:9px 14px;border-radius:40px;
- transition:color .2s,background-color .2s,translate .25s
+ transform:translateX(calc(-1 * var(--shift,0px)));
+ transition:transform .55s cubic-bezier(.22,.8,.24,1),color .2s,background-color .25s,border-color .25s,translate .25s
 }
-.case-pager a[rel=prev]{justify-self:start;text-align:left}
+.case-pager a[rel=prev]{justify-self:start;text-align:left;transform:translateX(var(--shift,0px))}
 .case-pager span:not([aria-hidden]){min-width:0;text-wrap:balance;overflow-wrap:anywhere}
 .case-pager a:focus-visible{outline:2px solid var(--pill-ink);outline-offset:3px}
-@media(hover:hover){.case-pager a:hover{color:var(--pill-bg);background:var(--pill-ink);translate:0 -3px}}
+@media(hover:hover){.case-pager:not(.is-open) a:hover{color:var(--pill-bg);background:var(--pill-ink);translate:0 -3px}}
 @media(max-width:640px){.case-pager a{align-self:stretch;padding:7px 10px;border-radius:20px;gap:4px;font-size:12px}}
+ .case-pager.is-open a{
+ transform:translateX(15px);border-color:transparent;background:transparent;
+ align-items:baseline
+}
+.case-pager.is-open a[rel=prev]{transform:translateX(-15px)}
+@media(max-width:640px){
+ .case-pager.is-open a{transform:translateX(11px)}
+ .case-pager.is-open a[rel=prev]{transform:translateX(-11px)}
+}
 @media(prefers-reduced-motion:reduce){.case-pager [aria-hidden]::before,.case-pager a,.case-pager span:not([aria-hidden]){transition:none!important;translate:none!important}}
 
 @media(max-width:980px){
