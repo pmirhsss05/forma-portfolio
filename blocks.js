@@ -89,8 +89,8 @@ const portfolioTitles = [
     "Контент для «Московского постамата»"
   ],
   [
-    "Kommo — Motion Design",
-    "Моушн-дизайн для Kommo"
+    "Kommo — Brand & Product Motion",
+    "Kommo — анимация для бренда и продукта"
   ]
 ];
 function portfolioTitle(i,lang,fallback){
