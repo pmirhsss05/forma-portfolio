@@ -65,3 +65,35 @@ function showCase(item){
  }
  for(const node of [desc,media]){node.style.overflowWrap='anywhere';node.style.whiteSpace='pre-line'}
 }
+
+// Shared titles for portfolio cards, case pages and navigation.
+const portfolioTitles = [
+  [
+    "Kommo Night intro",
+    "Заставка для Kommo Night"
+  ],
+  [
+    "3D video “Arnold and Helga”",
+    "3D-ролик «Арнольд и Хельга»"
+  ],
+  [
+    "Animated card “New Year's Fair”",
+    "Анимационная открытка «Новогодняя ярмарка»"
+  ],
+  [
+    "Explainer “What is pollinosis?”",
+    "Эксплейнер «Что такое поллиноз?»"
+  ],
+  [
+    "Content for Moscow Postamat",
+    "Контент для «Московского постамата»"
+  ],
+  [
+    "Kommo — Motion Design",
+    "Моушн-дизайн для Kommo"
+  ]
+];
+function portfolioTitle(i,lang,fallback){
+ const saved=window.siteEdits.values?.['card'+i+'/name'];
+ return saved?.[lang] || portfolioTitles[i]?.[lang==='ru'?1:0] || fallback
+}
