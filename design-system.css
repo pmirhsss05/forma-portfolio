@@ -160,7 +160,7 @@ figcaption a{display:inline;text-decoration:underline}
  display:flex;align-items:center;gap:.45em;min-width:0;
  color:var(--pill-ink);text-decoration:none;font:inherit;
  transform:translateX(calc(100% - 18px - .5em));
- transition:transform .52s cubic-bezier(.22,.8,.24,1)
+ transition:translate .25s ease,transform .52s cubic-bezier(.22,.8,.24,1)
 }
 .case-pager a[rel=next]{justify-content:flex-end;text-align:right;transform:translateX(calc(18px + .5em - 100%))}
 .case-pager [aria-hidden]{
@@ -181,6 +181,8 @@ figcaption a{display:inline;text-decoration:underline}
 .case-pager a:focus-visible{outline:none}
 .case-pager a:focus-visible [aria-hidden]{outline:2px solid currentColor;outline-offset:3px}
 @media(hover:hover){
+ .case-pager a:hover{translate:0 -3px}
+ .case-pager a:hover [aria-hidden]::after,.case-pager.is-open a:hover span:not([aria-hidden])::after{content:"";position:absolute;inset:0 0 -3px;pointer-events:auto}
  .case-pager:not(.is-open) a:hover [aria-hidden]{color:var(--pill-bg)}
  .case-pager:not(.is-open) a:hover [aria-hidden]::before{background:var(--pill-ink)}
 }
