@@ -232,7 +232,7 @@ const stories={"0":[["The opening film played on the big screen at Kommo Night i
  }
  copy('Filmed by the audience as it played','Так выглядело открытие из зала','h2');
  const hall=element('video','kn-hall');
- hall.muted=true;hall.loop=true;hall.playsInline=true;hall.controls=false;hall.tabIndex=0;hall.onclick=()=>hall.paused?hall.play():hall.pause();hall.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hall.click()}};hall.preload='none';hall.poster='night/still3.jpg';hall.src=window.innerWidth*window.devicePixelRatio>1920 && !navigator.connection?.saveData ? 'night/hall-uhd.mp4' : 'night/hall-hd.mp4';
+ hall.muted=true;hall.loop=true;hall.playsInline=true;hall.controls=false;hall.style.pointerEvents='none';hall.preload='none';hall.poster='night/still3.jpg';hall.src=window.innerWidth*window.devicePixelRatio>1920 && !navigator.connection?.saveData ? 'night/hall-uhd.mp4' : 'night/hall-hd.mp4';
  hall.addEventListener('error',()=>{hall.src='night/hall-hd.mp4'},{once:true});m.append(hall);
  new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting)hall.pause();
