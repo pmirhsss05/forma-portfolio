@@ -446,7 +446,7 @@ if(f.startsWith('f248cc')){
 }
 if(/^[vky]:/.test(f)){group=null;m.append(asset(f))}else{if(!group||group.children.length===(files.length===3||files.length===6?3:2)){group=document.createElement('div');group.className='case-media-grid';m.append(group)}group.append(asset(f))}}}
 m.querySelectorAll('.case-media-grid').forEach((g,i)=>{if(g.children.length===1){g.replaceWith(g.firstElementChild)}else{g.classList.add('story-pair');if(g.children.length===3)g.classList.add('story-triple')}});if(c.role){const credits=document.createElement('div');credits.className='case-credits';credits.append(bilingual('div',['My role','Моя роль']),bilingual('div',c.role));
-const software={0:'Blender, After Effects',4:'After Effects, Blender, Illustrator, Procreate',3:'Adobe Illustrator, After Effects, ElevenLabs, Manus',2:'Blender, After Effects',1:'Blender, After Effects',5:'After Effects'}[id];
+const software={0:'Blender, After Effects',4:'After Effects, Blender, Illustrator, Procreate',3:'Adobe Illustrator, After Effects, Adobe Premiere Pro, ElevenLabs, Manus',2:'Blender, After Effects',1:'Blender, After Effects',5:'After Effects'}[id];
 if(software){const tools=document.createElement('div');tools.textContent=software;credits.append(bilingual('div',['Software','Программы']),tools)}
 m.append(credits)}
 function updateExtra(){const l=document.documentElement.lang==='ru';desc.textContent=c.intro[l?1:0];m.querySelectorAll('[data-case-en]').forEach(e=>e.textContent=l?e.dataset.caseRu:e.dataset.caseEn)}updateExtra();new MutationObserver(updateExtra).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
