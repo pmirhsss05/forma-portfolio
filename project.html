@@ -140,14 +140,31 @@ body.project .pm-dialog button{cursor:pointer!important}
  .project #sticky-name{font-size:clamp(12px,3.55vw,14px);-webkit-line-clamp:4;overflow-wrap:anywhere;line-height:1.06}
  .project .case-floating{height:auto;min-height:60px}
 }
-.brand{--pager-color:#e4dff5;--arrow-ink:#38265e}
-.brand :is(.case-main,.case-floating){background:var(--pager-color);color:var(--arrow-ink)}
-.brand .case-media>h2{padding:24px 0 12px}
-.brand .case-credits{margin-top:24px}
-.brand-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.brand .case-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px}
-@media(max-width:640px){.brand-pair{grid-template-columns:1fr}}
-</style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=titles-kommo3"></script><script>const projects=[["kommo-night-stage.webp", "#4b34a8", "#fefaf0", "Animation / 3D"], ["Cover Arnold and Helga.jpg", "#f8e0b8", "#542916", "Animation / 3D"], ["Cover New year card.jpg", "#0A0E36", "#ffc5a6", "Animation / 3D"], ["Cover Polinosis.jpg", "#e5ebd0", "#354b30", "Animation / 2D"], ["Cover Postamat.jpg", "#bc1958", "#fefaf0", "Animation / 3D"], ["Cover Kommo.jpg", "#e4dff5", "#38265e", "Motion design / 2D / 3D"]].map((info,i)=>[...portfolioTitles[i],...info]);const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
+.kommo-case{--pager-color:#4b34a8;--arrow-ink:var(--cream)}
+.kommo-case :is(.case-main,.case-floating){background:var(--pager-color);color:var(--cream)}
+.kommo-case :is(.case-floating,.case-title,.case-credits){border-color:#fefaf066}
+.kommo-case .case-credits{margin-top:24px}
+.kommo-demo{container-type:inline-size;overflow:hidden;border-radius:8px;background:linear-gradient(145deg,#e1ddff,#c8c8ff 55%,#dedcff);color:#11074e}
+.kommo-top{aspect-ratio:1348/539;background:url(brand/top.jpg) center top/100% auto no-repeat}
+.kommo-tabs{display:flex;justify-content:center;gap:1.55cqw;position:relative;background:linear-gradient(90deg,#e1dafc,#f6f6fe,#f5f1ff)}
+.kommo-tabs::after{content:"";position:absolute;inset:100% 0 auto;height:46cqw;pointer-events:none;background:linear-gradient(90deg,#e1dafc,#f6f6fe,#f5f1ff);mask-image:linear-gradient(black,transparent)}
+.kommo-tabs button{display:flex;align-items:center;justify-content:center;gap:.6em;padding:.6em 1.28em;font:500 1.2cqw/1.2 var(--body);border-bottom:2px solid transparent;transform:none!important}
+.kommo-tabs button[aria-pressed=true],.kommo-tabs button:hover{border-color:currentColor}
+.kommo-tabs svg{width:1.2em;height:1.2em;pointer-events:none}
+.kommo-stage{margin:2.35cqw auto 1.6cqw;width:75%;aspect-ratio:16/9;position:relative;overflow:hidden;border:clamp(1px,.3cqw,5px) solid #b1afff;border-radius:1.4cqw;background:#e4e3ff}
+.kommo-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.kommo-stage video.active{opacity:1}
+.kommo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
+.kommo-grid video,.kommo-static{width:100%;height:auto;border-radius:8px}
+.kommo-grid video{aspect-ratio:1320/640}
+@container(max-width:850px){
+ .kommo-tabs{gap:0}
+ .kommo-tabs button{font-size:clamp(11px,2.4cqw,16px);min-height:44px;padding:.3em .65em}
+ .kommo-stage{width:96%}
+}
+@container(max-width:440px){.kommo-tabs svg{display:none}}
+@media(max-width:640px){.kommo-grid{grid-template-columns:1fr;gap:10px}}
+</style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=titles-kommo3"></script><script>const projects=[["kommo-night-stage.webp", "#4b34a8", "#fefaf0", "Animation / 3D"], ["Cover Arnold and Helga.jpg", "#f8e0b8", "#542916", "Animation / 3D"], ["Cover New year card.jpg", "#0A0E36", "#ffc5a6", "Animation / 3D"], ["Cover Polinosis.jpg", "#e5ebd0", "#354b30", "Animation / 2D"], ["Cover Postamat.jpg", "#bc1958", "#fefaf0", "Animation / 3D"], ["Cover Kommo.jpg", "#4b34a8", "#fefaf0", "Animation / 3D"]].map((info,i)=>[...portfolioTitles[i],...info]);const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
 if(preview)portfolioData.push(JSON.parse(preview));
 for(const entry of portfolioData)projects.push([entry.name,entry.name,entry.cover,'#fefaf0','#542916',entry.tags.join(' / ')]);
 const id=preview?projects.length-1:Math.max(0,Math.min(projects.length-1,Math.trunc(Number(new URLSearchParams(location.search).get('id'))||0))),p=projects[id],order=[...portfolioData.map((_,i)=>6+i).reverse(),1,2,0,3,4,5];
@@ -168,7 +185,7 @@ document.body.style.setProperty('--case-bg',p[3]);document.body.style.setPropert
  document.title=name+' — Kseniia Denisova';
  document.querySelectorAll('iframe[data-project-film]').forEach(frame=>frame.title=name);
 }
-new MutationObserver(syncProjectLabels).observe(bigTitle,{childList:true,subtree:true,characterData:true});syncProjectLabels();const intro=document.createElement('div');intro.className='case-intro';const tags=document.querySelector('#kind');const year=[2025,2025,2024,2025,2024,2026][id];if(year)tags.dataset.year=year;tags.before(intro);intro.append(tags);const introCopy=document.querySelector('#description');intro.append(introCopy);
+new MutationObserver(syncProjectLabels).observe(bigTitle,{childList:true,subtree:true,characterData:true});syncProjectLabels();const intro=document.createElement('div');intro.className='case-intro';const tags=document.querySelector('#kind');const year=[2025,2025,2024,2025,2024,2025][id];if(year)tags.dataset.year=year;tags.before(intro);intro.append(tags);const introCopy=document.querySelector('#description');intro.append(introCopy);
 if(id>=6){showCase(portfolioData[id-6])}else{
 const cases={
 2:{intro:["An animated New Year’s greeting card that combines the playful mechanics of a Rube Goldberg machine with the tactile aesthetics of wooden toys","В этой новогодней открытке деревянные игрушки приходят в движение по принципу машины Голдберга"],sections:[],role:["Concept, art direction, 3D modeling, materials, lighting, animation, rendering, editing and sound design","Идея, арт-дирекшн, 3D-моделирование, материалы, свет, анимация, рендеринг, монтаж и звук"]},
@@ -176,40 +193,46 @@ const cases={
 1:{intro:["A vertical 3D promo for Najibida: Arnold's room from “Hey Arnold!” turns a ceramic toy collection into a nostalgic chase","Вертикальный 3D-ролик для Najibida. В комнате Арнольда оживают керамические фигурки и начинается знакомая с детства погоня"],sections:[],role:["Concept, storyboard, character materials, environment and prop modeling, camera animation, lighting, rendering, editing, color grading, sound design","Идея, раскадровка, материалы персонажей, моделирование комнаты и реквизита, анимация камеры, свет, рендер, монтаж, цветокоррекция и звук"]},
 3:{intro:["An educational animated explainer about seasonal allergies, using a city as a visual metaphor for the immune system","Анимационный ролик о сезонной аллергии. Чтобы показать, как работает иммунная система, я представила организм в виде города"],sections:[],role:["Concept, art direction, illustration, 2D animation, editing and sound design. I wrote the script with help from Manus and consulted a doctor to check the medical details. I used ElevenLabs for the English voice-over and hired a voice actor for the Russian version","Идея, арт-дирекшн, иллюстрации, 2D-анимация, монтаж и звук. Я написала сценарий с помощью Manus и сверила медицинские детали с врачом. Английскую озвучку сделала в ElevenLabs, а для русской версии пригласила актёра озвучивания"]},
 4:{intro:["Motion design and digital content for Moscow Postamat, including social media posts, stickers, emoji and an animated explainer about the benefits and safety of postamats in public transport","Анимация для соцсетей, стикеры и эмодзи для «Московского постамата», а также ролик о том, как пользоваться постаматами в городском транспорте"],sections:[]},
-5:{intro:["At amoCRM, I created all the animations for Kommo’s new homepage and helped shape the motion style of What’s New in Kommo","В команде amoCRM я создала все анимации для новой главной страницы Kommo и помогла разработать стиль анимации для серии «Что нового в Kommo»"],sections:[],role:["UI animation, motion design, localization and After Effects templates","Анимация интерфейса, моушн-дизайн, локализация и разработка шаблонов в After Effects"]}
+5:{intro:["At amoCRM, I created the animations for Kommo’s homepage and brought the 3D hand to life inside the product. On the website, it guides viewers through the interface. In Kommo, it reacts to the questions people hover over","В amoCRM я сделала анимации для главной страницы Kommo и оживила 3D-руку в самом продукте. На сайте она ведёт зрителя по интерфейсу, а внутри Kommo реагирует на наведение курсора"],sections:[],role:["UI animation, 3D hand animation, AI-generated transitions, design and animation of status indicators","Анимация интерфейса и 3D-руки, генерация переходов с помощью ИИ, дизайн и анимация плашек со статусами"]}
 };const c=cases[id],desc=document.querySelector('#description');desc.classList.add('case-copy');const m=document.createElement('section');m.className='case-media rebuilt-case';desc.closest('.case-intro').after(m);
 const bilingual=(tag,pair,cls='')=>{const e=document.createElement(tag);e.className=cls;e.dataset.caseEn=pair[0];e.dataset.caseRu=pair[1];return e};
 function asset(f){if(/^[vky]:/.test(f)){const e=document.createElement('iframe');e.loading='lazy';e.src=({v:'https://player.vimeo.com/video/',k:'https://kinescope.io/embed/',y:'https://www.youtube-nocookie.com/embed/'})[f[0]]+f.slice(2);e.title='Project video';e.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';e.allowFullscreen=true;return e}const e=document.createElement('img');e.loading='lazy';e.alt='Project artwork';e.addEventListener('error',()=>{if(e.src.includes('/source/'))e.src=e.src.replace('/source/','/disp/');else if(e.src.includes('/max_1200_webp/'))e.src=e.src.replace('/max_1200_webp/','/disp/')},{once:true});e.src='https://mir-s3-cdn-cf.behance.net/project_modules/'+(f.endsWith('.gif')?'source/':'max_1200_webp/')+f;return e}
 if(id===5){
- document.body.classList.add('brand');
- const section=(en,ru,copyEn,copyRu)=>m.append(bilingual('h2',[en,ru],'case-copy accent tight'),bilingual('p',[copyEn,copyRu],'mechanism-note'));
- const film=asset('k:4iZ1St4v3QkYNVkww95ojm');
- film.title='Kommo AI Agent';
- film.loading='eager';
- m.append(film);
- section('A hand to guide the eye','Как жесты направляют взгляд',
- 'For the AI Agent rebrand, I used a 3D hand to guide viewers through the interface. Each gesture draws attention to a new message or a change in the conversation',
- 'После ребрендинга AI Agent на сайте Kommo появилась 3D-рука. Её жестами я направляла взгляд зрителя, чтобы в переписке было легко заметить новое сообщение или ответ ассистента');
- const second=asset('k:t6zWPxMNzXjCWjPuk1RUsA');
- second.title='Kommo CRM';
- m.append(second);
- section('Five animations in five languages','Пять анимаций на пяти языках',
- 'I built an After Effects template that swaps the text in each animation for the English, Portuguese, Spanish, Turkish and Indonesian versions. It saves about 90 minutes per batch of 25 videos',
- 'Для лендинга я собрала шаблон в After Effects. Он автоматически подставляет в каждую анимацию текст на английском, португальском, испанском, турецком и индонезийском. На подготовку 25 роликов теперь уходит примерно на полтора часа меньше');
- const site=element('img');
- site.src='brand/features.jpg';site.alt='Kommo — Chat management, Pipeline management, Booking management';site.loading='lazy';
- m.append(site);
- section('What’s New in Kommo','Что нового в Kommo',
- 'I animated the first seven episodes and built a template that another team could use to produce future releases in two formats, landscape for YouTube and portrait for Instagram',
- 'Я сделала анимацию для первых семи выпусков и передала другой команде шаблон для следующих. В нём можно собрать горизонтальную версию для YouTube и вертикальную для Instagram');
- const pair=element('div','brand-pair');
- for(const [file,label] of [[10,'WhatsApp'],[8,'TikTok'],[9,'AI Agent']]){
-  const clip=element('video');
-  clip.muted=clip.defaultMuted=clip.autoplay=clip.playsInline=clip.loop=true;
-  clip.src='brand/'+file+'.mp4';clip.setAttribute('aria-label',label);
-  (file===10?m:pair).append(clip);
+ document.body.classList.add('kommo-case');
+ m.append(bilingual('h2',['After the AI Agent rebrand, we redesigned Kommo’s homepage to show how the agent works','После ребрендинга AI Agent мы обновили главную страницу Kommo, чтобы показать, как работает ассистент'],'case-copy accent tight'),
+ bilingual('p',['I used Kling to generate transitions between hand gestures. I also designed and animated the status labels so viewers could follow each step, from replying to a message to booking a meeting','В Kling я сгенерировала переходы между жестами руки. Ещё я придумала и анимировала плашки, которые показывают, что сейчас делает ассистент — отвечает на сообщение или назначает встречу'],'mechanism-note'));
+ const demo=element('div','kommo-demo'),tabs=element('div','kommo-tabs'),stage=element('div','kommo-stage');
+ demo.append(element('div','kommo-top'),tabs,stage);
+ const icons=["<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 13\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4.506 5.357a3.02 3.02 0 0 1-.92-2.218q0-1.299.92-2.218A3.02 3.02 0 0 1 6.724 0q1.299 0 2.218.92.92.92.92 2.218t-.92 2.218a3.02 3.02 0 0 1-2.218.92 3.02 3.02 0 0 1-2.218-.92m3.485-.952a1.73 1.73 0 0 1-1.267.527q-.74 0-1.266-.527A1.73 1.73 0 0 1 4.93 3.14q0-.74.527-1.266a1.73 1.73 0 0 1 1.266-.527q.74 0 1.267.527.526.526.526 1.266t-.526 1.266M11.381 4.803a4 4 0 0 1-.846 1.43 3 3 0 0 0 1.96-1.02q.78-.884.78-2.074t-.78-2.073a3 3 0 0 0-1.96-1.02q.572.622.846 1.43.274.806.274 1.663t-.274 1.664m3.562 4.803q.3.662.299 1.395v2.104h1.62V11q0-1.021-.867-1.605a7.8 7.8 0 0 0-1.898-.926q.547.474.846 1.136M.358 9.892Q0 10.452 0 11.112v1.993h13.448V11.11q0-.658-.358-1.22a2.4 2.4 0 0 0-.956-.862q-1.33-.652-2.681-.978a11.6 11.6 0 0 0-5.457 0q-1.353.325-2.682.978a2.4 2.4 0 0 0-.956.863M20 4.087v1.345h-1.793v1.793h-1.345V5.432h-1.793V4.087h1.793V2.294h1.345v1.793zM1.345 11.76h10.759v-.649a.9.9 0 0 0-.158-.504 1.2 1.2 0 0 0-.429-.378q-1.158-.57-2.362-.865a10.2 10.2 0 0 0-4.861 0q-1.204.294-2.363.865-.27.146-.428.378a.9.9 0 0 0-.158.504z\" clip-rule=\"evenodd\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 21\" fill=\"none\"><path fill=\"currentColor\" d=\"m15.82 6.517-1.038-2.22-2.22-1.038 2.22-1.04L15.82 0l1.04 2.22 2.22 1.039-2.22 1.039zm1.984 6.824-.708-1.487-1.488-.709 1.488-.708.708-1.488.708 1.488 1.488.708-1.488.709zm-12.35 5.55-.236-2.173a2.4 2.4 0 0 1-.684-.212 2.4 2.4 0 0 1-.614-.402l-1.842.78L0 13.482l1.795-1.18a2.6 2.6 0 0 1-.118-.709q0-.307.118-.708L0 9.705l2.078-3.4 1.842.779q.26-.236.614-.402a2.4 2.4 0 0 1 .684-.212l.237-2.172H9.42l.237 2.172q.33.047.684.212t.614.402l1.842-.78 2.078 3.4-1.794 1.182q.117.4.117.708t-.117.708l1.794 1.181-2.078 3.4-1.842-.779a2.4 2.4 0 0 1-.614.402 2.4 2.4 0 0 1-.684.212L9.42 18.89zm1.984-4.581q1.18 0 1.948-.768.768-.767.768-1.948 0-1.18-.768-1.948-.767-.768-1.948-.768-1.18 0-1.948.768-.768.766-.767 1.948 0 1.18.767 1.948t1.948.768m0-1.417q-.567 0-.933-.366t-.366-.933.366-.933.933-.366.933.366.366.933-.366.933-.933.366m-.803 4.58h1.606l.189-1.794q.684-.166 1.251-.472a4.2 4.2 0 0 0 1.04-.803l1.534.685.78-1.228-1.465-1.04q.26-.59.26-1.227t-.26-1.228l1.464-1.039-.779-1.228-1.535.685a4.2 4.2 0 0 0-1.039-.803A5.2 5.2 0 0 0 8.43 7.51l-.19-1.795H6.636l-.19 1.795q-.684.165-1.251.472a4.2 4.2 0 0 0-1.04.803L2.621 8.1l-.78 1.228 1.465 1.04q-.26.59-.26 1.227t.26 1.228L1.842 13.86l.779 1.228 1.535-.685q.472.495 1.039.803.567.307 1.251.472z\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path fill=\"currentColor\" d=\"M9.999 19.283a8.8 8.8 0 0 1-3.568-.731 9.7 9.7 0 0 1-2.971-2.014l.928-.928A7.8 7.8 0 0 0 6.9 17.33q1.44.625 3.099.625 3.316 0 5.637-2.322t2.32-5.641-2.322-5.636-5.641-2.315-5.636 2.32T2.041 10H.715q0-1.933.726-3.612A9.37 9.37 0 0 1 6.399 1.44 9.1 9.1 0 0 1 10.01.715q1.922 0 3.606.731a9.4 9.4 0 0 1 2.945 1.99 9.4 9.4 0 0 1 1.99 2.945 9 9 0 0 1 .732 3.606q0 1.92-.732 3.619a9.4 9.4 0 0 1-1.991 2.961 9.3 9.3 0 0 1-2.948 1.99 9.05 9.05 0 0 1-3.613.726m-8.013-4.6 3.708-3.717 2.78 2.78 4.752-4.752V12.3h1.326V6.67h-5.63v1.326h3.413l-3.821 3.816-2.78-2.78L.95 13.805q.263.174.528.405.265.23.508.474\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.014 19.097a8.9 8.9 0 0 1-3.542-.71 9.2 9.2 0 0 1-2.903-1.955 9.2 9.2 0 0 1-1.955-2.901 8.9 8.9 0 0 1-.711-3.54q0-1.885.71-3.544a9 9 0 0 1 1.955-2.89 9.3 9.3 0 0 1 2.901-1.944 8.9 8.9 0 0 1 3.541-.71q1.884 0 3.535.717a9.2 9.2 0 0 1 2.885 1.953 9.3 9.3 0 0 1 1.951 2.887 8.8 8.8 0 0 1 .717 3.543 8.8 8.8 0 0 1-.716 3.527 9.3 9.3 0 0 1-1.942 2.897 9.1 9.1 0 0 1-2.885 1.954 8.8 8.8 0 0 1-3.541.716m7.753-9.747H10.65V2.233q2.868.204 4.886 2.226 2.018 2.023 2.231 4.891M9.351 2.233v15.534q-3.016-.255-5.083-2.485-2.065-2.23-2.065-5.295 0-3.063 2.065-5.282 2.067-2.218 5.083-2.472m6.168 13.265q-2.025 2.03-4.869 2.269V10.65h7.117q-.222 2.819-2.248 4.848\" clip-rule=\"evenodd\"></path></svg>"];
+ function movie(file,label){
+  const v=element('video');
+  v.muted=v.defaultMuted=v.playsInline=v.loop=true;
+  v.preload='metadata';v.src='brand/'+file+'.mp4';v.setAttribute('aria-label',label);
+  return v;
  }
- m.append(pair);
+ function select(index){
+  [...stage.children].forEach((video,i)=>{
+   const active=index===i;
+   tabs.children[i].setAttribute('aria-pressed',String(active));
+   video.classList.toggle('active',active);
+   video.setAttribute('aria-hidden',String(!active));
+   if(active){video.currentTime=0;video.play().catch(()=>{})}else video.pause();
+  });
+ }
+ ['Capture','Automate','Scale','Analyze'].forEach((name,i)=>{
+  const button=element('button');
+  button.innerHTML=icons[i];button.append(name);
+  button.onclick=()=>select(i);
+  tabs.append(button);stage.append(movie(name.toLowerCase()+'-v2',name));
+ });
+ const grid=element('div','kommo-grid');
+ for(const [file,title] of [['chat-management','Reply instantly with AI'],['pipeline-management','Move leads with AI'],['boost-sales','Boost sales with AI'],['book-meetings-v2','Book meetings with AI']]){
+  const v=movie(file,title);v.autoplay=true;grid.append(v);
+ }
+ m.append(demo,grid);select(1);
+ const still=element('img','kommo-static');
+ still.src='brand/copilot.jpg';still.alt='Kommo Copilot — Ask, Build, Analyze';still.loading='lazy';still.width=2696;still.height=1518;
+ m.append(bilingual('h2',['On the new home screen, you can ask Copilot a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос Copilot. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),still);
 }else if(id===0){
  document.body.classList.add('night');
  c.intro=["An opening film for Kommo’s event in Brazil, built beat by beat to the score","Заставка для открытия Kommo Night в Бразилии. Ритм анимации задаёт музыка"];
@@ -464,7 +487,7 @@ if(id===5){
  row([16,1,3,4,17,2],'9/16','Arnold & Helga');
 }
 m.querySelectorAll('.case-media-grid').forEach((g,i)=>{if(g.children.length===1){g.replaceWith(g.firstElementChild)}else{g.classList.add('story-pair');if(g.children.length===3)g.classList.add('story-triple')}});if(c.role){const credits=document.createElement('div');credits.className='case-credits';credits.append(bilingual('div',['My role','Моя роль']),bilingual('div',c.role));
-const software={0:'Blender, After Effects',4:'After Effects, Blender, Illustrator, Procreate',3:'Adobe Illustrator, After Effects, Adobe Premiere Pro, ElevenLabs, Manus',2:'Blender, After Effects',1:'Blender, After Effects',5:'After Effects'}[id];
+const software={0:'Blender, After Effects',4:'After Effects, Blender, Illustrator, Procreate',3:'Adobe Illustrator, After Effects, Adobe Premiere Pro, ElevenLabs, Manus',2:'Blender, After Effects',1:'Blender, After Effects',5:'After Effects, Kling'}[id];
 if(software){const tools=document.createElement('div');tools.textContent=software;credits.append(bilingual('div',['Software','Программы']),tools)}
 m.append(credits)}
 function updateExtra(){const l=document.documentElement.lang==='ru';desc.textContent=c.intro[l?1:0];m.querySelectorAll('[data-case-en]').forEach(e=>e.textContent=l?e.dataset.caseRu:e.dataset.caseEn)}updateExtra();new MutationObserver(updateExtra).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
