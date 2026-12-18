@@ -144,15 +144,20 @@ body.project .pm-dialog button{cursor:pointer!important}
 .kommo-case :is(.case-main,.case-floating){background:var(--pager-color);color:var(--cream)}
 .kommo-case :is(.case-floating,.case-title,.case-credits){border-color:#fefaf066}
 .kommo-case .case-credits{margin-top:24px}
-.kommo-demo{container-type:inline-size;overflow:hidden;border-radius:8px;background:linear-gradient(145deg,#e1ddff,#c8c8ff 55%,#dedcff);color:#11074e}
-.kommo-top{aspect-ratio:1348/539;background:url(brand/top.jpg) center top/100% auto no-repeat}
-.kommo-tabs{display:flex;justify-content:center;gap:1.55cqw;position:relative;background:linear-gradient(90deg,#e1dafc,#f6f6fe,#f5f1ff)}
-.kommo-tabs::after{content:"";position:absolute;inset:100% 0 auto;height:46cqw;pointer-events:none;background:linear-gradient(90deg,#e1dafc,#f6f6fe,#f5f1ff);mask-image:linear-gradient(black,transparent)}
-.kommo-tabs button{display:flex;align-items:center;justify-content:center;gap:.6em;padding:.6em 1.28em;font:500 1.2cqw/1.2 var(--body);border-bottom:2px solid transparent;transform:none!important}
-.kommo-tabs button[aria-pressed=true],.kommo-tabs button:hover{border-color:currentColor}
+.kommo-demo{container-type:inline-size;overflow:hidden;border-radius:8px;position:relative;isolation:isolate;background:white;color:#11074e}
+.kommo-demo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(brand/hero.svg) center bottom -4.4cqw/109% auto no-repeat;opacity:.8}
+.kommo-top{aspect-ratio:1348/539;background:url(brand/top.jpg) center top/100% auto no-repeat;mask-image:linear-gradient(black 90%,transparent);position:relative}
+.kommo-icons{position:absolute;top:20.9%;height:13%;width:21%;left:39.5%;display:grid;place-items:center;background:white}
+.kommo-icons img{grid-area:1/1;width:3.71cqw;height:3.71cqw;object-fit:contain;border-radius:0;transition:opacity .8s,transform .8s cubic-bezier(.4,0,.2,1)}
+.kommo-tabs{display:flex;justify-content:center;gap:1.55cqw}
+.kommo-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:.55em;padding:.6em 1.28em;font:500 1.2cqw/1.2 var(--body);transform:none!important}
+.kommo-tabs button::after{content:"";position:absolute;inset:auto 0 0;height:2px;border-radius:3px;background:#2b176d;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.kommo-tabs button[aria-pressed=true]::after{transform:scaleX(1)}
+.kommo-tabs button[aria-pressed=true]{color:#2b176d}
+.kommo-tabs button[aria-pressed=true] svg:first-child,.kommo-tabs button[aria-pressed=false] svg:nth-child(2){display:none}
 .kommo-tabs svg{width:1.2em;height:1.2em;pointer-events:none}
 .kommo-stage{margin:2.35cqw auto 1.6cqw;width:75%;aspect-ratio:16/9;position:relative;overflow:hidden;border:clamp(1px,.3cqw,5px) solid #b1afff;border-radius:1.4cqw;background:#e4e3ff}
-.kommo-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.kommo-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
 .kommo-stage video.active{opacity:1}
 .kommo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
 .kommo-grid video,.kommo-static{width:100%;height:auto;border-radius:8px}
@@ -203,6 +208,24 @@ if(id===5){
  bilingual('p',['I used Kling to generate transitions between hand gestures. I also designed and animated the status labels so viewers could follow each step, from replying to a message to booking a meeting','В Kling я сгенерировала переходы между жестами руки. Ещё я придумала и анимировала плашки, которые показывают, что сейчас делает ассистент — отвечает на сообщение или назначает встречу'],'mechanism-note'));
  const demo=element('div','kommo-demo'),tabs=element('div','kommo-tabs'),stage=element('div','kommo-stage');
  demo.append(element('div','kommo-top'),tabs,stage);
+ const strip=element('div','kommo-icons');
+ strip.setAttribute('aria-hidden','true');
+ demo.firstChild.append(strip);
+ const logos=['telegram','whatsapp','instagram','fb','tiktok','claude','gpt'].map(name=>{
+  const img=element('img');img.alt='';img.src='brand/communication_chanel_'+name+'.png';strip.append(img);return img;
+ });
+ let first=0;
+ function arrange(){
+  logos.forEach((img,index)=>{
+   const pos=(index-first+7)%7;
+   img.style.opacity=[.2,.75,1,.75,.2,0,0][pos];
+   img.style.transform='translateX('+[-190,-110,0,110,190,400,-400][pos]+'%) scale('+[.4,.72,1,.72,.4,.04,.04][pos]+')';
+  });
+ }
+ arrange();
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ setInterval(()=>{if(!document.hidden&&!reduce.matches){first=(first+1)%7;arrange()}},2800);
+ const selectedIcons=["<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewbox=\"0 3.5 20 13\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M13.638 12.863q.375.75.376 1.62V16h2.588v-1.518q0-1.374-1.318-1.961a13.8 13.8 0 0 0-2.77-.895q.747.487 1.124 1.237m6.375-5.122h-1.936V5.805H16.88v1.936h-1.937V8.94h1.937v1.936h1.198V8.94h1.936zM3.32 6.858q0 1.197.83 2.028.831.83 2.028.83t2.027-.83.831-2.028-.83-2.027q-.831-.83-2.028-.83t-2.027.83-.831 2.027M0 14.411V16h12.354v-1.589q0-.47-.264-.885a2.4 2.4 0 0 0-.695-.703 11.5 11.5 0 0 0-2.55-1.063 10 10 0 0 0-2.668-.37q-1.369 0-2.702.347A9 9 0 0 0 .96 12.823a2.16 2.16 0 0 0-.706.703A1.7 1.7 0 0 0 0 14.41\" clip-rule=\"evenodd\"></path><path fill=\"currentColor\" d=\"M9.68 9.647q.52-.594.767-1.308a4.5 4.5 0 0 0 0-2.938A4.2 4.2 0 0 0 9.68 4.07q.185-.046.346-.058.162-.012.346-.012 1.215-.045 2.063.796.848.84.848 2.062 0 1.224-.848 2.063-.849.84-2.063.795-.184 0-.357-.011a1.6 1.6 0 0 1-.335-.058\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewbox=\"0 0 20 21\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M6.635 17.474h1.606l.189-1.795q.684-.166 1.251-.472a4.2 4.2 0 0 0 1.04-.803l1.534.685.78-1.228-1.465-1.04q.26-.59.26-1.227t-.26-1.228l1.464-1.039-.779-1.228-1.535.685a4.2 4.2 0 0 0-1.039-.803A5.2 5.2 0 0 0 8.43 7.51l-.19-1.795H6.636L6.446 7.51q-.684.165-1.251.472a4.2 4.2 0 0 0-1.04.803l-1.534-.685-.78 1.228 1.465 1.04q-.26.59-.26 1.227t.26 1.228L1.842 13.86l.779 1.228 1.535-.685q.472.495 1.039.803.567.307 1.251.472zm2.751-3.932q-.767.768-1.948.768-1.18 0-1.948-.768-.768-.767-.767-1.948 0-1.18.767-1.948t1.948-.768 1.948.768.768 1.948q0 1.18-.768 1.948\" clip-rule=\"evenodd\"></path><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"m14.782 4.298 1.038 2.22 1.04-2.22 2.22-1.04-2.22-1.038L15.82 0l-1.038 2.22-2.22 1.039zm2.314 7.556.708 1.487.708-1.487L20 11.145l-1.488-.708-.708-1.488-.708 1.488-1.488.708zM5.218 16.718l.237 2.172H9.42l.237-2.172a2.4 2.4 0 0 0 .684-.212q.354-.165.614-.402l1.842.78 2.078-3.401-1.794-1.18q.117-.402.117-.709t-.117-.708l1.794-1.181-2.078-3.4-1.842.779a2.4 2.4 0 0 0-.614-.402 2.4 2.4 0 0 0-.684-.212L9.42 4.298H5.455L5.218 6.47a2.4 2.4 0 0 0-.684.212q-.354.165-.614.402l-1.842-.78L0 9.705l1.795 1.182a2.6 2.6 0 0 0-.118.708q0 .307.118.708L0 13.483l2.078 3.4 1.842-.779q.26.236.614.402.354.165.684.212m3.023.756H6.635l-.189-1.795a5.2 5.2 0 0 1-1.251-.472 4.2 4.2 0 0 1-1.04-.803l-1.534.685-.78-1.228 1.465-1.04a3 3 0 0 1-.26-1.227q0-.637.26-1.228L1.842 9.327 2.62 8.1l1.535.685q.472-.495 1.039-.803a5.2 5.2 0 0 1 1.251-.472l.19-1.795H8.24L8.43 7.51q.684.165 1.251.472t1.04.803l1.534-.685.78 1.228-1.465 1.04q.26.59.26 1.227t-.26 1.228l1.464 1.039-.779 1.228-1.535-.685q-.472.495-1.039.803a5.2 5.2 0 0 1-1.251.472zm2.019-5.869a2.802 2.802 0 1 1-5.604 0 2.802 2.802 0 0 1 5.604 0m-.874 1.937q-.767.768-1.948.768-1.18 0-1.948-.768-.768-.767-.767-1.948 0-1.18.767-1.948t1.948-.768 1.948.768.768 1.948q0 1.18-.768 1.948\" clip-rule=\"evenodd\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewbox=\"0 0 20 20\" fill=\"none\"><path fill=\"currentColor\" d=\"M9.999 18.939q-2.483 0-4.523-1.203a8.8 8.8 0 0 1-3.208-3.21l3.586-3.596 2.677 2.677 4.576-4.576v3.184h1.277V6.793H8.96V8.07h3.288l-3.68 3.675L5.89 9.067l-4.203 4.22a7.7 7.7 0 0 1-.474-1.59A9.3 9.3 0 0 1 1.059 10q0-1.856.703-3.487A9 9 0 0 1 3.67 3.674a9 9 0 0 1 2.835-1.911 8.7 8.7 0 0 1 3.488-.704 8.75 8.75 0 0 1 3.494.703 9 9 0 0 1 2.845 1.908 8.9 8.9 0 0 1 1.909 2.84 8.8 8.8 0 0 1 .698 3.492 8.7 8.7 0 0 1-.704 3.488 9 9 0 0 1-1.911 2.836 9 9 0 0 1-2.839 1.91 8.7 8.7 0 0 1-3.486.703\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewbox=\"0 0 18 18\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M2.302 14.683q2.301 2.495 5.717 2.797V0Q4.603.302 2.302 2.812 0 5.322 0 8.755q0 3.434 2.302 5.928m12.671.293q2.23-2.25 2.524-5.497H9.516v8q3.228-.252 5.458-2.503\" clip-rule=\"evenodd\"></path><path fill=\"currentColor\" d=\"M9.515 7.983V0q3.228.302 5.454 2.528 2.227 2.227 2.528 5.455z\"></path></svg>"];
  const icons=["<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 13\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4.506 5.357a3.02 3.02 0 0 1-.92-2.218q0-1.299.92-2.218A3.02 3.02 0 0 1 6.724 0q1.299 0 2.218.92.92.92.92 2.218t-.92 2.218a3.02 3.02 0 0 1-2.218.92 3.02 3.02 0 0 1-2.218-.92m3.485-.952a1.73 1.73 0 0 1-1.267.527q-.74 0-1.266-.527A1.73 1.73 0 0 1 4.93 3.14q0-.74.527-1.266a1.73 1.73 0 0 1 1.266-.527q.74 0 1.267.527.526.526.526 1.266t-.526 1.266M11.381 4.803a4 4 0 0 1-.846 1.43 3 3 0 0 0 1.96-1.02q.78-.884.78-2.074t-.78-2.073a3 3 0 0 0-1.96-1.02q.572.622.846 1.43.274.806.274 1.663t-.274 1.664m3.562 4.803q.3.662.299 1.395v2.104h1.62V11q0-1.021-.867-1.605a7.8 7.8 0 0 0-1.898-.926q.547.474.846 1.136M.358 9.892Q0 10.452 0 11.112v1.993h13.448V11.11q0-.658-.358-1.22a2.4 2.4 0 0 0-.956-.862q-1.33-.652-2.681-.978a11.6 11.6 0 0 0-5.457 0q-1.353.325-2.682.978a2.4 2.4 0 0 0-.956.863M20 4.087v1.345h-1.793v1.793h-1.345V5.432h-1.793V4.087h1.793V2.294h1.345v1.793zM1.345 11.76h10.759v-.649a.9.9 0 0 0-.158-.504 1.2 1.2 0 0 0-.429-.378q-1.158-.57-2.362-.865a10.2 10.2 0 0 0-4.861 0q-1.204.294-2.363.865-.27.146-.428.378a.9.9 0 0 0-.158.504z\" clip-rule=\"evenodd\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 21\" fill=\"none\"><path fill=\"currentColor\" d=\"m15.82 6.517-1.038-2.22-2.22-1.038 2.22-1.04L15.82 0l1.04 2.22 2.22 1.039-2.22 1.039zm1.984 6.824-.708-1.487-1.488-.709 1.488-.708.708-1.488.708 1.488 1.488.708-1.488.709zm-12.35 5.55-.236-2.173a2.4 2.4 0 0 1-.684-.212 2.4 2.4 0 0 1-.614-.402l-1.842.78L0 13.482l1.795-1.18a2.6 2.6 0 0 1-.118-.709q0-.307.118-.708L0 9.705l2.078-3.4 1.842.779q.26-.236.614-.402a2.4 2.4 0 0 1 .684-.212l.237-2.172H9.42l.237 2.172q.33.047.684.212t.614.402l1.842-.78 2.078 3.4-1.794 1.182q.117.4.117.708t-.117.708l1.794 1.181-2.078 3.4-1.842-.779a2.4 2.4 0 0 1-.614.402 2.4 2.4 0 0 1-.684.212L9.42 18.89zm1.984-4.581q1.18 0 1.948-.768.768-.767.768-1.948 0-1.18-.768-1.948-.767-.768-1.948-.768-1.18 0-1.948.768-.768.766-.767 1.948 0 1.18.767 1.948t1.948.768m0-1.417q-.567 0-.933-.366t-.366-.933.366-.933.933-.366.933.366.366.933-.366.933-.933.366m-.803 4.58h1.606l.189-1.794q.684-.166 1.251-.472a4.2 4.2 0 0 0 1.04-.803l1.534.685.78-1.228-1.465-1.04q.26-.59.26-1.227t-.26-1.228l1.464-1.039-.779-1.228-1.535.685a4.2 4.2 0 0 0-1.039-.803A5.2 5.2 0 0 0 8.43 7.51l-.19-1.795H6.636l-.19 1.795q-.684.165-1.251.472a4.2 4.2 0 0 0-1.04.803L2.621 8.1l-.78 1.228 1.465 1.04q-.26.59-.26 1.227t.26 1.228L1.842 13.86l.779 1.228 1.535-.685q.472.495 1.039.803.567.307 1.251.472z\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path fill=\"currentColor\" d=\"M9.999 19.283a8.8 8.8 0 0 1-3.568-.731 9.7 9.7 0 0 1-2.971-2.014l.928-.928A7.8 7.8 0 0 0 6.9 17.33q1.44.625 3.099.625 3.316 0 5.637-2.322t2.32-5.641-2.322-5.636-5.641-2.315-5.636 2.32T2.041 10H.715q0-1.933.726-3.612A9.37 9.37 0 0 1 6.399 1.44 9.1 9.1 0 0 1 10.01.715q1.922 0 3.606.731a9.4 9.4 0 0 1 2.945 1.99 9.4 9.4 0 0 1 1.99 2.945 9 9 0 0 1 .732 3.606q0 1.92-.732 3.619a9.4 9.4 0 0 1-1.991 2.961 9.3 9.3 0 0 1-2.948 1.99 9.05 9.05 0 0 1-3.613.726m-8.013-4.6 3.708-3.717 2.78 2.78 4.752-4.752V12.3h1.326V6.67h-5.63v1.326h3.413l-3.821 3.816-2.78-2.78L.95 13.805q.263.174.528.405.265.23.508.474\"></path></svg>", "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"mr-2\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.014 19.097a8.9 8.9 0 0 1-3.542-.71 9.2 9.2 0 0 1-2.903-1.955 9.2 9.2 0 0 1-1.955-2.901 8.9 8.9 0 0 1-.711-3.54q0-1.885.71-3.544a9 9 0 0 1 1.955-2.89 9.3 9.3 0 0 1 2.901-1.944 8.9 8.9 0 0 1 3.541-.71q1.884 0 3.535.717a9.2 9.2 0 0 1 2.885 1.953 9.3 9.3 0 0 1 1.951 2.887 8.8 8.8 0 0 1 .717 3.543 8.8 8.8 0 0 1-.716 3.527 9.3 9.3 0 0 1-1.942 2.897 9.1 9.1 0 0 1-2.885 1.954 8.8 8.8 0 0 1-3.541.716m7.753-9.747H10.65V2.233q2.868.204 4.886 2.226 2.018 2.023 2.231 4.891M9.351 2.233v15.534q-3.016-.255-5.083-2.485-2.065-2.23-2.065-5.295 0-3.063 2.065-5.282 2.067-2.218 5.083-2.472m6.168 13.265q-2.025 2.03-4.869 2.269V10.65h7.117q-.222 2.819-2.248 4.848\" clip-rule=\"evenodd\"></path></svg>"];
  function movie(file,label){
   const v=element('video');
@@ -211,6 +234,7 @@ if(id===5){
   return v;
  }
  function select(index){
+  if(tabs.children[index].getAttribute('aria-pressed')==='true')return;
   [...stage.children].forEach((video,i)=>{
    const active=index===i;
    tabs.children[i].setAttribute('aria-pressed',String(active));
@@ -221,7 +245,7 @@ if(id===5){
  }
  ['Capture','Automate','Scale','Analyze'].forEach((name,i)=>{
   const button=element('button');
-  button.innerHTML=icons[i];button.append(name);
+  button.innerHTML=icons[i]+selectedIcons[i];button.append(name);
   button.onclick=()=>select(i);
   tabs.append(button);stage.append(movie(name.toLowerCase()+'-v2',name));
  });
@@ -229,7 +253,7 @@ if(id===5){
  for(const [file,title] of [['chat-management','Reply instantly with AI'],['pipeline-management','Move leads with AI'],['boost-sales','Boost sales with AI'],['book-meetings-v2','Book meetings with AI']]){
   const v=movie(file,title);v.autoplay=true;grid.append(v);
  }
- m.append(demo,grid);select(1);
+ m.append(demo,grid);select(0);
  const still=element('img','kommo-static');
  still.src='brand/copilot.jpg';still.alt='Kommo Copilot — Ask, Build, Analyze';still.loading='lazy';still.width=2696;still.height=1518;
  m.append(bilingual('h2',['On the new home screen, you can ask Copilot a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос Copilot. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),still);
