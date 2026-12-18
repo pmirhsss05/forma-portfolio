@@ -254,8 +254,8 @@ if(id===5){
   const v=movie(file,title);v.autoplay=true;grid.append(v);
  }
  m.append(demo,grid);select(0);
- const hand=element('img','kommo-hand');
- hand.src='brand/copilot.gif';hand.alt='Kommo Copilot — Ask, Build, Analyze';hand.loading='lazy';hand.width=1280;hand.height=720;
+ const hand=movie('copilot','Kommo Copilot — Ask, Build, Analyze');
+ hand.className='kommo-hand';hand.autoplay=true;hand.width=1280;hand.height=720;
  m.append(bilingual('h2',['On the new home screen, you can ask Copilot a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос Copilot. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
 }else if(id===0){
  document.body.classList.add('night');
