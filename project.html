@@ -160,7 +160,7 @@ body.project .pm-dialog button{cursor:pointer!important}
 .kommo-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
 .kommo-stage video.active{opacity:1}
 .kommo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
-.kommo-grid video,.kommo-static{width:100%;height:auto;border-radius:8px}
+.kommo-grid video,.kommo-hand{width:100%;height:auto;border-radius:8px}
 .kommo-grid video{aspect-ratio:1320/640}
 @container(max-width:850px){
  .kommo-tabs{gap:0}
@@ -254,9 +254,9 @@ if(id===5){
   const v=movie(file,title);v.autoplay=true;grid.append(v);
  }
  m.append(demo,grid);select(0);
- const still=element('img','kommo-static');
- still.src='brand/copilot.jpg';still.alt='Kommo Copilot — Ask, Build, Analyze';still.loading='lazy';still.width=2696;still.height=1518;
- m.append(bilingual('h2',['On the new home screen, you can ask Copilot a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос Copilot. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),still);
+ const hand=element('img','kommo-hand');
+ hand.src='brand/copilot.gif';hand.alt='Kommo Copilot — Ask, Build, Analyze';hand.loading='lazy';hand.width=1280;hand.height=720;
+ m.append(bilingual('h2',['On the new home screen, you can ask Copilot a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос Copilot. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
 }else if(id===0){
  document.body.classList.add('night');
  c.intro=["An opening film for Kommo’s event in Brazil, built beat by beat to the score","Заставка для открытия Kommo Night в Бразилии. Ритм анимации задаёт музыка"];
