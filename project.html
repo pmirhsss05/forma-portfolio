@@ -149,23 +149,16 @@ body.project .pm-dialog button{cursor:pointer!important}
 .kommo-top{aspect-ratio:1348/539;background:url(brand/top.jpg) center top/100% auto no-repeat;mask-image:linear-gradient(black 90%,transparent);position:relative}
 .kommo-icons{position:absolute;top:20.9%;height:13%;width:21%;left:39.5%;display:grid;place-items:center;background:white}
 .kommo-icons img{grid-area:1/1;width:3.71cqw;height:3.71cqw;object-fit:contain;border-radius:0;transition:opacity .8s,transform .8s cubic-bezier(.4,0,.2,1)}
-.kommo-tabs{position:relative;display:flex;justify-content:center;gap:1.55cqw}
+.kommo-tabs{position:relative;display:flex;justify-content:center;gap:.85cqw;padding-top:clamp(54px,4cqw,76px)}
 .kommo-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:.55em;padding:.6em 1.28em;font:500 1.2cqw/1.2 var(--body);transform:none!important}
-.kommo-tabs button{transition:background-color .2s}
+.kommo-tabs button{border:1px solid #5138aa45;border-radius:99px;background:#6042ed0e;transition:background-color .2s,border-color .2s}
 .kommo-tabs button:focus:not(:focus-visible){outline:none}
 .kommo-tabs button:focus-visible{outline:2px solid #5035ac;outline-offset:2px}
-@media(hover:hover){.kommo-tabs button[aria-pressed=false]:hover{background:#513ac014;border-radius:6px}}
-.kommo-hint{position:absolute;left:73%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.45em;font:500 clamp(12px,1cqw,16px)/1.2 var(--body);color:#5138aa;pointer-events:none;transition:opacity .25s}
-.kommo-hint::before{content:"←";font-size:1.35em}
-.kommo-hint.dismissed{opacity:0}
-@container(max-width:850px){
- .kommo-tabs{padding-bottom:26px}
- .kommo-hint{left:50%;top:auto;bottom:2px;transform:translateX(-50%);white-space:nowrap}
- .kommo-hint::before{content:"↑"}
-}
-.kommo-tabs button::after{content:"";position:absolute;inset:auto 0 0;height:2px;border-radius:3px;background:#2b176d;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
-.kommo-tabs button[aria-pressed=true]::after{transform:scaleX(1)}
-.kommo-tabs button[aria-pressed=true]{color:#2b176d}
+@media(hover:hover){.kommo-tabs button[aria-pressed=false]:hover{background:#6944ff22;border-color:#6042ed88}}
+.kommo-hint{position:absolute;left:50%;bottom:calc(100% - clamp(54px,4cqw,76px) + 10px);transform:translateX(-50%);display:flex;align-items:center;gap:.55em;padding:.6em 1.15em;border-radius:99px;background:#6536ed;color:white;white-space:nowrap;font:600 clamp(13px,1cqw,17px)/1.2 var(--body);pointer-events:none;transition:opacity .25s,transform .25s}
+.kommo-hint::after{content:"↓";font-size:1.2em;line-height:1}
+.kommo-hint.dismissed{opacity:0;transform:translate(-50%,4px)}
+.kommo-tabs button[aria-pressed=true]{color:#2b176d;background:#6042ed30;border-color:#6246cf99}
 .kommo-tabs button[aria-pressed=true] svg:first-child,.kommo-tabs button[aria-pressed=false] svg:nth-child(2){display:none}
 .kommo-tabs svg{width:1.2em;height:1.2em;pointer-events:none}
 .kommo-stage{margin:2.35cqw auto 1.6cqw;width:75%;aspect-ratio:16/9;position:relative;overflow:hidden;border:clamp(1px,.3cqw,5px) solid #b1afff;border-radius:1.4cqw;background:#e4e3ff}
@@ -175,11 +168,11 @@ body.project .pm-dialog button{cursor:pointer!important}
 .kommo-grid video,.kommo-hand{width:100%;height:auto;border-radius:8px}
 .kommo-grid video{aspect-ratio:1320/640}
 @container(max-width:850px){
- .kommo-tabs{gap:0}
+ .kommo-tabs{gap:1cqw}
  .kommo-tabs button{font-size:clamp(11px,2.4cqw,16px);min-height:44px;padding:.3em .65em}
  .kommo-stage{width:96%}
 }
-@container(max-width:440px){.kommo-tabs svg{display:none}}
+@container(max-width:440px){.kommo-tabs svg{display:none}.kommo-tabs button{padding-inline:1.4cqw}}
 @media(max-width:640px){.kommo-grid{grid-template-columns:1fr;gap:10px}}
 </style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=titles-kommo3"></script><script>const projects=[["kommo-night-stage.webp", "#4b34a8", "#fefaf0", "Animation / 3D"], ["Cover Arnold and Helga.jpg", "#f8e0b8", "#542916", "Animation / 3D"], ["Cover New year card.jpg", "#0A0E36", "#ffc5a6", "Animation / 3D"], ["Cover Polinosis.jpg", "#e5ebd0", "#354b30", "Animation / 2D"], ["Cover Postamat.jpg", "#bc1958", "#fefaf0", "Animation / 3D"], ["Cover Kommo.jpg", "#4b34a8", "#fefaf0", "Animation / 3D"]].map((info,i)=>[...portfolioTitles[i],...info]);const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
 if(preview)portfolioData.push(JSON.parse(preview));
@@ -245,7 +238,7 @@ if(id===5){
   v.preload='metadata';v.src='brand/'+file+'.mp4';v.setAttribute('aria-label',label);
   return v;
  }
- const hint=bilingual('span',['Try another tab','Выбери другую вкладку'],'kommo-hint');
+ const hint=bilingual('span',['Try clicking a tab','Попробуй нажать'],'kommo-hint');
  function select(index){
   if(tabs.children[index].getAttribute('aria-pressed')==='true')return;
   if(tabs.querySelector('[aria-pressed=true]'))hint.classList.add('dismissed');
