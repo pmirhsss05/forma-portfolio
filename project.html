@@ -140,9 +140,15 @@ body.project .pm-dialog button{cursor:pointer!important}
  .project #sticky-name{font-size:clamp(12px,3.55vw,14px);-webkit-line-clamp:4;overflow-wrap:anywhere;line-height:1.06}
  .project .case-floating{height:auto;min-height:60px}
 }
-.kommo-case{--pager-color:#4b34a8;--arrow-ink:var(--cream)}
-.kommo-case :is(.case-main,.case-floating){background:var(--pager-color);color:var(--cream)}
-.kommo-case :is(.case-floating,.case-title,.case-credits){border-color:#fefaf066}
+.kommo-case{--pager-color:#e4dff4;--arrow-ink:#100449}
+.kommo-badges,.kommo-stills{display:grid;align-items:start;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kommo-badges{grid-template-columns:32.7fr 50fr 17.3fr;gap:0}
+.kommo-case .kommo-badges img{width:100%;height:auto;background:transparent;border-radius:0;object-fit:contain}
+.kommo-stills img,.kommo-release iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:0;border-radius:8px}
+@media(max-width:700px){.kommo-badges,.kommo-stills{grid-template-columns:1fr;gap:12px}.kommo-case .kommo-badges img:first-child{width:65.45%}}
+
+.kommo-case :is(.case-main,.case-floating){background:var(--pager-color);color:var(--arrow-ink)}
+.kommo-case :is(.case-floating,.case-title,.case-credits){border-color:#10044966}
 .kommo-case .case-credits{margin-top:24px}
 .kommo-demo{container-type:inline-size;overflow:hidden;border-radius:8px;position:relative;isolation:isolate;background:white;color:#11074e}
 .kommo-demo::before{content:"";position:absolute;inset:0;z-index:-1;background:url(brand/hero.svg) center bottom -4.4cqw/109% auto no-repeat;opacity:.8}
@@ -175,7 +181,7 @@ body.project .pm-dialog button{cursor:pointer!important}
 }
 @container(max-width:440px){.kommo-tabs svg{display:none}.kommo-tabs button{padding-inline:1.4cqw}}
 @media(max-width:640px){.kommo-grid{grid-template-columns:1fr;gap:10px}}
-</style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=titles-kommo3"></script><script>const projects=[["kommo-night-stage.webp", "#4b34a8", "#fefaf0", "Animation / 3D"], ["Cover Arnold and Helga.jpg", "#f8e0b8", "#542916", "Animation / 3D"], ["Cover New year card.jpg", "#0A0E36", "#ffc5a6", "Animation / 3D"], ["Cover Polinosis.jpg", "#e5ebd0", "#354b30", "Animation / 2D"], ["Cover Postamat.jpg", "#bc1958", "#fefaf0", "Animation / 3D"], ["Cover Kommo.jpg", "#4b34a8", "#fefaf0", "Animation / 3D"]].map((info,i)=>[...portfolioTitles[i],...info]);const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
+</style></head><body class="project"><div class="case-floating"><a class="case-close" href="index.html#portfolio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span data-ru="Главная">Home</span></a><span id="sticky-name" aria-hidden="true"></span><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></div><main class="case-main"><h1 class="case-title" id="name"></h1><div class="case-tags" id="kind"></div><article class="case-description" id="description"></article><nav class="case-pager"><a rel="prev"><span aria-hidden="true">←</span><span></span></a><a rel="next"><span></span><span aria-hidden="true">→</span></a></nav></main><footer id="contact"><div class="contact-copy"><div data-ru="Есть проект?">Have a project in mind?</div><h2 class="contact-title" data-ru="Давай обсудим">Let’s talk</h2></div><div class="footer-links"><a href="https://t.me/pmirhsss" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.linkedin.com/in/kseniia-denisova-910883379/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:pmirhss5@gmail.com">Email</a></div></footer><div class="case-dot"></div><script src="portfolio-data.js"></script><script src="blocks.js?v=titles-kommo3"></script><script>const projects=[["kommo-night-stage.webp", "#4b34a8", "#fefaf0", "Animation / 3D"], ["Cover Arnold and Helga.jpg", "#f8e0b8", "#542916", "Animation / 3D"], ["Cover New year card.jpg", "#0A0E36", "#ffc5a6", "Animation / 3D"], ["Cover Polinosis.jpg", "#e5ebd0", "#354b30", "Animation / 2D"], ["Cover Postamat.jpg", "#bc1958", "#fefaf0", "Animation / 3D"], ["Cover Kommo.jpg", "#e4dff4", "#100449", "Animation / 3D"]].map((info,i)=>[...portfolioTitles[i],...info]);const preview=new URLSearchParams(location.search).has('preview')&&window.parent!==window&&sessionStorage.getItem('casePreview');
 if(preview)portfolioData.push(JSON.parse(preview));
 for(const entry of portfolioData)projects.push([entry.name,entry.name,entry.cover,'#fefaf0','#542916',entry.tags.join(' / ')]);
 const id=preview?projects.length-1:Math.max(0,Math.min(projects.length-1,Math.trunc(Number(new URLSearchParams(location.search).get('id'))||0))),p=projects[id],order=[...portfolioData.map((_,i)=>6+i).reverse(),1,2,0,3,4,5];
@@ -265,6 +271,20 @@ if(id===5){
  const hand=movie('ai-agent-inapp-v2','Kommo AI agent — Ask, Build, Analyze');
  hand.className='kommo-hand';hand.autoplay=true;hand.width=2560;hand.height=1440;
  m.append(bilingual('h2',['On the new home screen, you can ask the AI agent a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос AI agent. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
+ const still=(file,alt,w,h)=>{
+  const img=element('img');img.loading='lazy';img.src='brand/'+file;img.alt=alt;img.width=w;img.height=h;return img;
+ };
+ const badges=element('div','kommo-badges');
+ badges.append(still('languages.webp','Searching · Buscando · Mencari',864,150),still('variations.webp','Kommo AI agent',1320,650));
+ const release=element('div','kommo-release'),eventVideo=asset('y:yFCPtFgnmEk');
+ eventVideo.title='What’s New in Kommo';release.append(eventVideo);
+ const stills=element('div','kommo-stills');
+ stills.append(still('tiktok.jpg','TikTok',1328,762),still('broadcast.jpg','WhatsApp Broadcasting',1328,762));
+ m.append(bilingual('h2',['The status labels were built to resize automatically in five languages','Плашки со статусами сами подстраиваются под длину текста на пяти языках'],'case-copy accent tight'),
+ bilingual('p',['In After Effects, the width of each label and the position of the dots were linked to the text. Once a translation was added, the animation could be reused without adjusting the keyframes. The same setup was adapted for product cards, booking details and reports','В After Effects я связала ширину плашки и положение точек с длиной текста. Теперь достаточно вставить перевод, и анимацию можно использовать без ручной правки ключей. Для карточек товаров, деталей записи и отчётов я сделала отдельные варианты плашки'],'mechanism-note'),badges,
+ bilingual('h2',['What’s New in Kommo','Что нового в Kommo'],'case-copy accent tight'),
+ bilingual('p',['New features are introduced in short videos from the What’s New in Kommo series. Reusable intro and outro templates were designed and animated for both horizontal and vertical formats. For each episode, the feature name and screen recording can be swapped in','В серии What’s New in Kommo выходят короткие видео о новых функциях продукта. Я сделала шаблоны начальных и финальных заставок для горизонтальных и вертикальных роликов. Для нового выпуска достаточно заменить название функции и запись экрана'],'mechanism-note'),release,stills);
+ c.role=['UI animation, 3D hand animation, AI-generated transitions, automated status labels, intro and outro templates','Анимация интерфейса и 3D-руки, генерация переходов с помощью ИИ, автоматизация плашек, шаблоны заставок'];
 }else if(id===0){
  document.body.classList.add('night');
  c.intro=["An opening film for Kommo’s event in Brazil, built beat by beat to the score","Заставка для открытия Kommo Night в Бразилии. Ритм анимации задаёт музыка"];
