@@ -190,7 +190,7 @@ document.body.style.setProperty('--case-bg',p[3]);document.body.style.setPropert
  document.title=name+' — Kseniia Denisova';
  document.querySelectorAll('iframe[data-project-film]').forEach(frame=>frame.title=name);
 }
-new MutationObserver(syncProjectLabels).observe(bigTitle,{childList:true,subtree:true,characterData:true});syncProjectLabels();const intro=document.createElement('div');intro.className='case-intro';const tags=document.querySelector('#kind');const year=[2025,2025,2024,2025,2024,2025][id];if(year)tags.dataset.year=year;tags.before(intro);intro.append(tags);const introCopy=document.querySelector('#description');intro.append(introCopy);
+new MutationObserver(syncProjectLabels).observe(bigTitle,{childList:true,subtree:true,characterData:true});syncProjectLabels();const intro=document.createElement('div');intro.className='case-intro';const tags=document.querySelector('#kind');const year=[2025,2025,2024,2025,2024,2026][id];if(year)tags.dataset.year=year;tags.before(intro);intro.append(tags);const introCopy=document.querySelector('#description');intro.append(introCopy);
 if(id>=6){showCase(portfolioData[id-6])}else{
 const cases={
 2:{intro:["An animated New Year’s greeting card that combines the playful mechanics of a Rube Goldberg machine with the tactile aesthetics of wooden toys","В этой новогодней открытке деревянные игрушки приходят в движение по принципу машины Голдберга"],sections:[],role:["Concept, art direction, 3D modeling, materials, lighting, animation, rendering, editing and sound design","Идея, арт-дирекшн, 3D-моделирование, материалы, свет, анимация, рендеринг, монтаж и звук"]},
