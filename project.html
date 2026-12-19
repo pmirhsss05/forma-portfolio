@@ -270,12 +270,13 @@ if(id===5){
  m.append(demo,grid);select(0);
  const hand=movie('ai-agent-inapp-v2','Kommo AI agent — Ask, Build, Analyze');
  hand.className='kommo-hand';hand.autoplay=true;hand.width=2560;hand.height=1440;
- m.append(bilingual('h2',['On the new home screen, you can ask the AI agent a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос AI agent. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
+ m.append(bilingual('h2',['The 3D hand was also animated for Kommo’s new home screen, where users can interact with AI agent','Для нового главного экрана Kommo, где пользователи общаются с AI agent, я также анимировала 3D-руку'],'case-copy accent tight'),
+ bilingual('p',['Different hover animations were created for each mode — Ask, Build and Analyze. When a suggested question is hovered over, the hand transitions to a corresponding gesture','Для каждого режима — Ask, Build и Analyze — я создала отдельную анимацию. При наведении курсора на предложенный вопрос рука плавно меняет жест в зависимости от режима'],'mechanism-note'),hand);
  const still=(file,alt,w,h)=>{
   const img=element('img');img.loading='lazy';img.src='brand/'+file;img.alt=alt;img.width=w;img.height=h;return img;
  };
  const badges=element('div','kommo-badges');
- badges.append(still('languages.webp','Searching · Buscando · Mencari',864,150),still('variations.webp','Kommo AI agent',1320,650));
+ badges.append(still('languages-v2.webp','Searching · Buscando · Mencari · Aranıyor',864,150),still('variations.webp','Kommo AI agent',1320,650));
  const release=element('div','kommo-release'),eventVideo=asset('y:yFCPtFgnmEk');
  eventVideo.title='What’s New in Kommo';release.append(eventVideo);
  const stills=element('div','kommo-stills');
