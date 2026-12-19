@@ -280,7 +280,11 @@ if(id===5){
  const release=element('div','kommo-release'),eventVideo=asset('y:yFCPtFgnmEk');
  eventVideo.title='What’s New in Kommo';release.append(eventVideo);
  const stills=element('div','kommo-stills');
- stills.append(still('tiktok.jpg','TikTok',1328,762),still('broadcast.jpg','WhatsApp Broadcasting',1328,762));
+ for(const [gif,title,poster] of [['83c7a9232388243.6962835ed937c.gif','TikTok','tiktok.jpg'],['29902c232388243.6962835ed9acc.gif','WhatsApp Broadcasting','broadcast.jpg']]){
+  const img=asset(gif);img.alt=title;img.width=1920;img.height=1080;
+  img.addEventListener('error',()=>{if(img.src.includes('/disp/'))img.src='brand/'+poster});
+  stills.append(img);
+ }
  m.append(bilingual('h2',['The status labels were built to resize automatically in five languages','Плашки со статусами сами подстраиваются под длину текста на пяти языках'],'case-copy accent tight'),
  bilingual('p',['In After Effects, the width of each label and the position of the dots were linked to the text. Once a translation was added, the animation could be reused without adjusting the keyframes. The same setup was adapted for product cards, booking details and reports','В After Effects я связала ширину плашки и положение точек с длиной текста. Теперь достаточно вставить перевод, и анимацию можно использовать без ручной правки ключей. Для карточек товаров, деталей записи и отчётов я сделала отдельные варианты плашки'],'mechanism-note'),badges,
  bilingual('h2',['What’s New in Kommo','Что нового в Kommo'],'case-copy accent tight'),
