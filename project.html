@@ -149,13 +149,14 @@ body.project .pm-dialog button{cursor:pointer!important}
 .kommo-top{aspect-ratio:1348/539;background:url(brand/top.jpg) center top/100% auto no-repeat;mask-image:linear-gradient(black 90%,transparent);position:relative}
 .kommo-icons{position:absolute;top:20.9%;height:13%;width:21%;left:39.5%;display:grid;place-items:center;background:white}
 .kommo-icons img{grid-area:1/1;width:3.71cqw;height:3.71cqw;object-fit:contain;border-radius:0;transition:opacity .8s,transform .8s cubic-bezier(.4,0,.2,1)}
-.kommo-tabs{position:relative;display:flex;justify-content:center;gap:1.55cqw;width:fit-content;margin:clamp(54px,4cqw,76px) auto 0;padding:5px 8px;border:1px solid #6536ed70;border-radius:10px}
+.kommo-tabs{position:relative;display:flex;justify-content:center;gap:1.55cqw;width:fit-content;margin:clamp(54px,4cqw,76px) auto 0;padding:5px 8px;border:2px solid #6536ed;border-radius:10px;background-color:#6536ed10;transition:border-color .25s,background-color .25s}
+.kommo-tabs.dismissed{border-color:transparent;background-color:transparent}
 .kommo-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:.55em;padding:.6em 1.28em;font:500 1.2cqw/1.2 var(--body);transform:none!important}
 .kommo-tabs button:focus:not(:focus-visible){outline:none}
 .kommo-tabs button:focus-visible{outline:2px solid #5035ac;outline-offset:2px}
-.kommo-hint{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);display:flex;align-items:center;gap:.55em;padding:.6em 1.15em;border-radius:99px;background:#6536ed;color:white;white-space:nowrap;font:600 clamp(13px,1cqw,17px)/1.2 var(--body);pointer-events:none;transition:opacity .25s,transform .25s}
+.kommo-hint{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;align-items:center;gap:.55em;padding:.6em 1.15em;border-radius:10px 10px 0 0;background:#6536ed;color:white;white-space:nowrap;font:600 clamp(13px,1cqw,17px)/1.2 var(--body);pointer-events:none;transition:opacity .25s,transform .25s}
 .kommo-hint::after{content:"↓";font-size:1.2em;line-height:1}
-.kommo-hint.dismissed{opacity:0;transform:translate(-50%,4px)}
+.kommo-tabs.dismissed .kommo-hint{opacity:0}
 .kommo-tabs button::after{content:"";position:absolute;inset:auto 0 0;height:2px;border-radius:3px;background:#2b176d;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 .kommo-tabs button[aria-pressed=true]::after{transform:scaleX(1)}
 .kommo-tabs button[aria-pressed=true]{color:#2b176d}
@@ -241,7 +242,6 @@ if(id===5){
  const hint=bilingual('span',['Try clicking a tab','Попробуй нажать'],'kommo-hint');
  function select(index){
   if(tabs.children[index].getAttribute('aria-pressed')==='true')return;
-  if(tabs.querySelector('[aria-pressed=true]'))hint.classList.add('dismissed');
   [...stage.children].forEach((video,i)=>{
    const active=index===i;
    tabs.children[i].setAttribute('aria-pressed',String(active));
@@ -253,7 +253,7 @@ if(id===5){
  ['Capture','Automate','Scale','Analyze'].forEach((name,i)=>{
   const button=element('button');
   button.innerHTML=icons[i]+selectedIcons[i];button.append(name);
-  button.onclick=()=>select(i);
+  button.onclick=()=>{tabs.classList.add('dismissed');select(i)};
   tabs.append(button);stage.append(movie(name.toLowerCase()+'-v2',name));
  });
  const grid=element('div','kommo-grid');
