@@ -149,16 +149,16 @@ body.project .pm-dialog button{cursor:pointer!important}
 .kommo-top{aspect-ratio:1348/539;background:url(brand/top.jpg) center top/100% auto no-repeat;mask-image:linear-gradient(black 90%,transparent);position:relative}
 .kommo-icons{position:absolute;top:20.9%;height:13%;width:21%;left:39.5%;display:grid;place-items:center;background:white}
 .kommo-icons img{grid-area:1/1;width:3.71cqw;height:3.71cqw;object-fit:contain;border-radius:0;transition:opacity .8s,transform .8s cubic-bezier(.4,0,.2,1)}
-.kommo-tabs{position:relative;display:flex;justify-content:center;gap:.85cqw;padding-top:clamp(54px,4cqw,76px)}
+.kommo-tabs{position:relative;display:flex;justify-content:center;gap:1.55cqw;width:fit-content;margin:clamp(54px,4cqw,76px) auto 0;padding:5px 8px;border:1px solid #6536ed70;border-radius:10px}
 .kommo-tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:.55em;padding:.6em 1.28em;font:500 1.2cqw/1.2 var(--body);transform:none!important}
-.kommo-tabs button{border:1px solid #5138aa45;border-radius:99px;background:#6042ed0e;transition:background-color .2s,border-color .2s}
 .kommo-tabs button:focus:not(:focus-visible){outline:none}
 .kommo-tabs button:focus-visible{outline:2px solid #5035ac;outline-offset:2px}
-@media(hover:hover){.kommo-tabs button[aria-pressed=false]:hover{background:#6944ff22;border-color:#6042ed88}}
-.kommo-hint{position:absolute;left:50%;bottom:calc(100% - clamp(54px,4cqw,76px) + 10px);transform:translateX(-50%);display:flex;align-items:center;gap:.55em;padding:.6em 1.15em;border-radius:99px;background:#6536ed;color:white;white-space:nowrap;font:600 clamp(13px,1cqw,17px)/1.2 var(--body);pointer-events:none;transition:opacity .25s,transform .25s}
+.kommo-hint{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);display:flex;align-items:center;gap:.55em;padding:.6em 1.15em;border-radius:99px;background:#6536ed;color:white;white-space:nowrap;font:600 clamp(13px,1cqw,17px)/1.2 var(--body);pointer-events:none;transition:opacity .25s,transform .25s}
 .kommo-hint::after{content:"↓";font-size:1.2em;line-height:1}
 .kommo-hint.dismissed{opacity:0;transform:translate(-50%,4px)}
-.kommo-tabs button[aria-pressed=true]{color:#2b176d;background:#6042ed30;border-color:#6246cf99}
+.kommo-tabs button::after{content:"";position:absolute;inset:auto 0 0;height:2px;border-radius:3px;background:#2b176d;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.kommo-tabs button[aria-pressed=true]::after{transform:scaleX(1)}
+.kommo-tabs button[aria-pressed=true]{color:#2b176d}
 .kommo-tabs button[aria-pressed=true] svg:first-child,.kommo-tabs button[aria-pressed=false] svg:nth-child(2){display:none}
 .kommo-tabs svg{width:1.2em;height:1.2em;pointer-events:none}
 .kommo-stage{margin:2.35cqw auto 1.6cqw;width:75%;aspect-ratio:16/9;position:relative;overflow:hidden;border:clamp(1px,.3cqw,5px) solid #b1afff;border-radius:1.4cqw;background:#e4e3ff}
@@ -168,7 +168,7 @@ body.project .pm-dialog button{cursor:pointer!important}
 .kommo-grid video,.kommo-hand{width:100%;height:auto;border-radius:8px}
 .kommo-grid video{aspect-ratio:1320/640}
 @container(max-width:850px){
- .kommo-tabs{gap:1cqw}
+ .kommo-tabs{gap:0;padding:3px}
  .kommo-tabs button{font-size:clamp(11px,2.4cqw,16px);min-height:44px;padding:.3em .65em}
  .kommo-stage{width:96%}
 }
