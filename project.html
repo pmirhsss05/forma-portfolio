@@ -204,7 +204,7 @@ const bilingual=(tag,pair,cls='')=>{const e=document.createElement(tag);e.classN
 function asset(f){if(/^[vky]:/.test(f)){const e=document.createElement('iframe');e.loading='lazy';e.src=({v:'https://player.vimeo.com/video/',k:'https://kinescope.io/embed/',y:'https://www.youtube-nocookie.com/embed/'})[f[0]]+f.slice(2);e.title='Project video';e.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';e.allowFullscreen=true;return e}const e=document.createElement('img');e.loading='lazy';e.alt='Project artwork';e.addEventListener('error',()=>{if(e.src.includes('/source/'))e.src=e.src.replace('/source/','/disp/');else if(e.src.includes('/max_1200_webp/'))e.src=e.src.replace('/max_1200_webp/','/disp/')},{once:true});e.src='https://mir-s3-cdn-cf.behance.net/project_modules/'+(f.endsWith('.gif')?'source/':'max_1200_webp/')+f;return e}
 if(id===5){
  document.body.classList.add('kommo-case');
- m.append(bilingual('h2',['After the AI Agent rebrand, we redesigned Kommo’s homepage to show how the agent works','После ребрендинга AI Agent мы обновили главную страницу Kommo, чтобы показать, как работает ассистент'],'case-copy accent tight'),
+ m.append(bilingual('h2',['After the AI agent rebrand, we redesigned Kommo’s homepage to show how the agent works','После ребрендинга AI agent мы обновили главную страницу Kommo, чтобы показать, как работает ассистент'],'case-copy accent tight'),
  bilingual('p',['I used Kling to generate transitions between hand gestures. I also designed and animated the status labels so viewers could follow each step, from replying to a message to booking a meeting','В Kling я сгенерировала переходы между жестами руки. Ещё я придумала и анимировала плашки, которые показывают, что сейчас делает ассистент — отвечает на сообщение или назначает встречу'],'mechanism-note'));
  const demo=element('div','kommo-demo'),tabs=element('div','kommo-tabs'),stage=element('div','kommo-stage');
  demo.append(element('div','kommo-top'),tabs,stage);
@@ -254,9 +254,9 @@ if(id===5){
   const v=movie(file,title);v.autoplay=true;grid.append(v);
  }
  m.append(demo,grid);select(0);
- const hand=movie('ai-agent-inapp','Kommo AI Agent — Ask, Build, Analyze');
+ const hand=movie('ai-agent-inapp','Kommo AI agent — Ask, Build, Analyze');
  hand.className='kommo-hand';hand.autoplay=true;hand.width=2560;hand.height=1440;
- m.append(bilingual('h2',['On the new home screen, you can ask the AI Agent a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос AI Agent. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
+ m.append(bilingual('h2',['On the new home screen, you can ask the AI agent a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос AI agent. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
 }else if(id===0){
  document.body.classList.add('night');
  c.intro=["An opening film for Kommo’s event in Brazil, built beat by beat to the score","Заставка для открытия Kommo Night в Бразилии. Ритм анимации задаёт музыка"];
