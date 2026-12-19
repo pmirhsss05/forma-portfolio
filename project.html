@@ -254,9 +254,9 @@ if(id===5){
   const v=movie(file,title);v.autoplay=true;grid.append(v);
  }
  m.append(demo,grid);select(0);
- const hand=movie('copilot','Kommo Copilot — Ask, Build, Analyze');
- hand.className='kommo-hand';hand.autoplay=true;hand.width=1920;hand.height=1080;
- m.append(bilingual('h2',['On the new home screen, you can ask Copilot a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос Copilot. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
+ const hand=movie('ai-agent-inapp','Kommo AI Agent — Ask, Build, Analyze');
+ hand.className='kommo-hand';hand.autoplay=true;hand.width=2560;hand.height=1440;
+ m.append(bilingual('h2',['On the new home screen, you can ask the AI Agent a question. Hover over a suggestion and the hand responds with a different gesture for each mode — Ask, Build or Analyze','На новом главном экране Kommo можно задать вопрос AI Agent. При наведении на карточку с вопросом рука меняет жест. Для режимов Ask, Build и Analyze я сделала разные анимации'],'case-copy accent tight'),hand);
 }else if(id===0){
  document.body.classList.add('night');
  c.intro=["An opening film for Kommo’s event in Brazil, built beat by beat to the score","Заставка для открытия Kommo Night в Бразилии. Ритм анимации задаёт музыка"];
