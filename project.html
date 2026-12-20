@@ -205,19 +205,19 @@ document.body.style.setProperty('--case-bg',p[3]);document.body.style.setPropert
 new MutationObserver(syncProjectLabels).observe(bigTitle,{childList:true,subtree:true,characterData:true});syncProjectLabels();const intro=document.createElement('div');intro.className='case-intro';const tags=document.querySelector('#kind');const year=[2025,2025,2024,2025,2024,2026][id];if(year)tags.dataset.year=year;tags.before(intro);intro.append(tags);const introCopy=document.querySelector('#description');intro.append(introCopy);
 if(id>=6){showCase(portfolioData[id-6])}else{
 const cases={
-2:{intro:["An animated New Year’s greeting card that combines the playful mechanics of a Rube Goldberg machine with the tactile aesthetics of wooden toys","В этой новогодней открытке деревянные игрушки приходят в движение по принципу машины Голдберга"],sections:[],role:["Concept, art direction, 3D modeling, materials, lighting, animation, rendering, editing and sound design","Идея, арт-дирекшн, 3D-моделирование, материалы, свет, анимация, рендеринг, монтаж и звук"]},
+2:{intro:["A New Year’s card inspired by wooden toys and the chain reactions of a Rube Goldberg machine","Новогодняя 3D-открытка с деревянными игрушками. Стоит одной из них сдвинуться с места, и оживает вся ярмарка"],sections:[],role:["Concept, art direction, 3D modeling, materials, lighting, animation, rendering, editing and sound design","Идея, арт-дирекшн, 3D-моделирование, материалы, свет, анимация, рендеринг, монтаж и звук"]},
 0:{sections:[]},
-1:{intro:["A vertical 3D promo for Najibida: Arnold's room from “Hey Arnold!” turns a ceramic toy collection into a nostalgic chase","Вертикальный 3D-ролик для Najibida. В комнате Арнольда оживают керамические фигурки и начинается знакомая с детства погоня"],sections:[],role:["Concept, storyboard, character materials, environment and prop modeling, camera animation, lighting, rendering, editing, color grading, sound design","Идея, раскадровка, материалы персонажей, моделирование комнаты и реквизита, анимация камеры, свет, рендер, монтаж, цветокоррекция и звук"]},
-3:{intro:["An educational animated explainer about seasonal allergies, using a city as a visual metaphor for the immune system","Анимационный ролик о сезонной аллергии. Чтобы показать, как работает иммунная система, я представила организм в виде города"],sections:[],role:["Concept, art direction, illustration, 2D animation, editing and sound design. I wrote the script with help from Manus and consulted a doctor to check the medical details. I used ElevenLabs for the English voice-over and hired a voice actor for the Russian version","Идея, арт-дирекшн, иллюстрации, 2D-анимация, монтаж и звук. Я написала сценарий с помощью Manus и сверила медицинские детали с врачом. Английскую озвучку сделала в ElevenLabs, а для русской версии пригласила актёра озвучивания"]},
-4:{intro:["Motion design and digital content for Moscow Postamat, including social media posts, stickers, emoji and an animated explainer about the benefits and safety of postamats in public transport","Анимация для соцсетей, стикеры и эмодзи для «Московского постамата», а также ролик о том, как пользоваться постаматами в городском транспорте"],sections:[]},
-5:{intro:["At amoCRM, I created the animations for Kommo’s homepage and brought the 3D hand to life inside the product. On the website, it guides viewers through the interface. In Kommo, it reacts to the questions people hover over","В amoCRM я сделала анимации для главной страницы Kommo и оживила 3D-руку в самом продукте. На сайте она ведёт зрителя по интерфейсу, а внутри Kommo реагирует на наведение курсора"],sections:[],role:["UI animation, 3D hand animation, AI-generated transitions, design and animation of status indicators","Анимация интерфейса и 3D-руки, генерация переходов с помощью ИИ, дизайн и анимация плашек со статусами"]}
+1:{intro:["A vertical 3D film created for the launch of Najibida’s ceramic figurines inspired by “Hey Arnold!”","Для новой коллекции Najibida я воссоздала в 3D знакомую с детства погоню. Арнольд и Хельга здесь — керамические фигурки"],sections:[],role:["Concept, storyboard, character materials, environment and prop modeling, camera animation, lighting, rendering, editing, color grading, sound design","Идея, раскадровка, материалы персонажей, моделирование комнаты и реквизита, анимация камеры, свет, рендер, монтаж, цветокоррекция и звук"]},
+3:{intro:["In this animated explainer, the immune system is imagined as a city. What happens when a grain of pollen gets past the gates?","Что происходит в организме, когда туда попадает пыльца? В этом ролике я представила иммунную систему в виде города, у каждого жителя которого своя работа"],sections:[],role:["Concept, art direction, illustration, 2D animation, editing and sound design. The script was developed with help from Manus and reviewed with a doctor. The English voice-over was generated in ElevenLabs, and the Russian version was recorded by a voice actor","Идея, арт-дирекшн, иллюстрации, 2D-анимация, монтаж и звук. Сценарий я написала с помощью Manus, медицинские детали сверила с врачом. Для английской версии использовала озвучку ElevenLabs, для русской пригласила актёра"]},
+4:{intro:["Short videos, illustrations and Telegram stickers for Moscow’s parcel locker network","Ролики, иллюстрации и стикеры для городской сети постаматов"],sections:[]},
+5:{intro:["A series of animations was created at amoCRM for Kommo’s website and product interface. On the homepage, a 3D hand guides visitors through the product. Inside Kommo, its gestures change as users explore suggested questions","В amoCRM я делала анимацию для сайта и интерфейса Kommo. На сайте 3D-рука показывает, как работает продукт, а внутри Kommo меняет жесты, когда пользователь наводит курсор на подсказки"],sections:[],role:["UI animation, 3D hand animation, AI-generated transitions, design and animation of status indicators","Анимация интерфейса и 3D-руки, генерация переходов с помощью ИИ, дизайн и анимация плашек со статусами"]}
 };const c=cases[id],desc=document.querySelector('#description');desc.classList.add('case-copy');const m=document.createElement('section');m.className='case-media rebuilt-case';desc.closest('.case-intro').after(m);
 const bilingual=(tag,pair,cls='')=>{const e=document.createElement(tag);e.className=cls;e.dataset.caseEn=pair[0];e.dataset.caseRu=pair[1];return e};
 function asset(f){if(/^[vky]:/.test(f)){const e=document.createElement('iframe');e.loading='lazy';e.src=({v:'https://player.vimeo.com/video/',k:'https://kinescope.io/embed/',y:'https://www.youtube-nocookie.com/embed/'})[f[0]]+f.slice(2);e.title='Project video';e.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';e.allowFullscreen=true;return e}const e=document.createElement('img');e.loading='lazy';e.alt='Project artwork';e.addEventListener('error',()=>{if(e.src.includes('/source/'))e.src=e.src.replace('/source/','/disp/');else if(e.src.includes('/max_1200_webp/'))e.src=e.src.replace('/max_1200_webp/','/disp/')},{once:true});e.src='https://mir-s3-cdn-cf.behance.net/project_modules/'+(f.endsWith('.gif')?'source/':'max_1200_webp/')+f;return e}
 if(id===5){
  document.body.classList.add('kommo-case');
- m.append(bilingual('h2',['After the AI agent rebrand, we redesigned Kommo’s homepage to show how the agent works','После ребрендинга AI agent мы обновили главную страницу Kommo, чтобы показать, как работает ассистент'],'case-copy accent tight'),
- bilingual('p',['I used Kling to generate transitions between hand gestures. I also designed and animated the status labels so viewers could follow each step, from replying to a message to booking a meeting','В Kling я сгенерировала переходы между жестами руки. Ещё я придумала и анимировала плашки, которые показывают, что сейчас делает ассистент — отвечает на сообщение или назначает встречу'],'mechanism-note'));
+ m.append(bilingual('h2',['How the AI agent works, from the first reply to a booked appointment','Как работает AI agent — от первого ответа до записи на встречу'],'case-copy accent tight'),
+ bilingual('p',['After the AI agent rebrand, Kommo’s homepage was redesigned around a series of short demos. Transitions between hand gestures were generated in Kling. Animated labels were added to show what the AI agent is doing at each step','После ребрендинга AI agent мы обновили главную страницу Kommo. Для неё я сделала серию коротких анимаций. Переходы между жестами руки сгенерировала в Kling, а для каждого действия ассистента придумала плашку со статусом'],'mechanism-note'));
  const demo=element('div','kommo-demo'),tabs=element('div','kommo-tabs'),stage=element('div','kommo-stage');
  demo.append(element('div','kommo-top'),tabs,stage);
  const strip=element('div','kommo-icons');
@@ -270,8 +270,8 @@ if(id===5){
  m.append(demo,grid);select(0);
  const hand=movie('ai-agent-inapp-v2','Kommo AI agent — Ask, Build, Analyze');
  hand.className='kommo-hand';hand.autoplay=true;hand.width=2560;hand.height=1440;
- m.append(bilingual('h2',['The 3D hand was also animated for Kommo’s new home screen, where users can interact with AI agent','Для нового главного экрана Kommo, где пользователи общаются с AI agent, я также анимировала 3D-руку'],'case-copy accent tight'),
- bilingual('p',['Different hover animations were created for each mode — Ask, Build and Analyze. When a suggested question is hovered over, the hand transitions to a corresponding gesture','Для каждого режима — Ask, Build и Analyze — я создала отдельную анимацию. При наведении курсора на предложенный вопрос рука плавно меняет жест в зависимости от режима'],'mechanism-note'),hand);
+ m.append(bilingual('h2',['The 3D hand was also animated for Kommo’s new home screen, where users can interact with the AI agent','На новом главном экране Kommo 3D-рука помогает выбрать вопрос для AI agent'],'case-copy accent tight'),
+ bilingual('p',['A different gesture was designed for each mode — Ask, Build and Analyze. When the cursor moves over a suggested question, the hand shifts into the matching pose','Для каждого режима — Ask, Build и Analyze — я придумала свой жест. Когда пользователь наводит курсор на один из вопросов, рука плавно меняет положение'],'mechanism-note'),hand);
  const still=(file,alt,w,h)=>{
   const img=element('img');img.loading='lazy';img.src='brand/'+file;img.alt=alt;img.width=w;img.height=h;return img;
  };
@@ -285,18 +285,18 @@ if(id===5){
   img.addEventListener('error',()=>{if(img.src.includes('/disp/'))img.src='brand/'+poster});
   stills.append(img);
  }
- m.append(bilingual('h2',['The status labels were built to resize automatically in five languages','Плашки со статусами сами подстраиваются под длину текста на пяти языках'],'case-copy accent tight'),
- bilingual('p',['In After Effects, the width of each label and the position of the dots were linked to the text. Once a translation was added, the animation could be reused without adjusting the keyframes. The same setup was adapted for product cards, booking details and reports','В After Effects я связала ширину плашки и положение точек с длиной текста. Теперь достаточно вставить перевод, и анимацию можно использовать без ручной правки ключей. Для карточек товаров, деталей записи и отчётов я сделала отдельные варианты плашки'],'mechanism-note'),badges,
+ m.append(bilingual('h2',['Five animations, five languages and 25 versions to deliver','Пять анимаций на пяти языках — 25 версий для одной страницы'],'case-copy accent tight'),
+ bilingual('p',['In After Effects, the width of each label and the position of the dots were linked to the length of the text. Once a translation is pasted in, both adjust automatically. About 90 minutes are saved on each set of 25 videos. Variations were also built for product cards, bookings and reports','В каждом переводе строка получается разной длины. Чтобы каждый раз не двигать точки и не менять размер плашки вручную, я связала их с текстом в After Effects. Теперь достаточно вставить перевод. На 25 роликах это экономит около полутора часов. Для карточек товаров, записи на встречу и отчётов я сделала отдельные варианты'],'mechanism-note'),badges,
  bilingual('h2',['What’s New in Kommo','Что нового в Kommo'],'case-copy accent tight'),
- bilingual('p',['New features are introduced in short videos from the What’s New in Kommo series. Reusable intro and outro templates were designed and animated for both horizontal and vertical formats. For each episode, the feature name and screen recording can be swapped in','В серии What’s New in Kommo выходят короткие видео о новых функциях продукта. Я сделала шаблоны начальных и финальных заставок для горизонтальных и вертикальных роликов. Для нового выпуска достаточно заменить название функции и запись экрана'],'mechanism-note'),release,stills);
- c.role=['UI animation, 3D hand animation, AI-generated transitions, automated status labels, intro and outro templates','Анимация интерфейса и 3D-руки, генерация переходов с помощью ИИ, автоматизация плашек, шаблоны заставок'];
+ bilingual('p',['Each short episode introduces a new feature. The first seven episodes were produced alongside a set of reusable intro and outro templates. The video team now uses them to make horizontal and vertical versions in five languages','В каждом выпуске мы показываем одну новую функцию Kommo. Я сделала первые семь роликов и собрала шаблоны для начальных и финальных заставок. Теперь видеокоманда использует их для горизонтальных и вертикальных выпусков на пяти языках'],'mechanism-note'),release,stills);
+ c.role=['UI and 3D hand animation, AI-generated transitions, automated status labels, intro and outro templates','Анимация интерфейса и 3D-руки, генерация переходов с помощью ИИ, автоматизация плашек, шаблоны заставок'];
 }else if(id===0){
  document.body.classList.add('night');
- c.intro=["An opening film for Kommo’s event in Brazil, built beat by beat to the score","Заставка для открытия Kommo Night в Бразилии. Ритм анимации задаёт музыка"];
+ c.intro=["A 94-second opening film created for Kommo Night in Brazil, with 2D and 3D sequences timed to the music","Для открытия Kommo Night в Бразилии я сделала заставку на большой экран. В ней 2D- и 3D-сцены сменяют друг друга в такт музыке"];
  c.role=['Concept and storyboard (with Diana Volkova), 3D modeling, 2D and 3D animation, compositing, music sync','Концепция и раскадровка вместе с Дианой Волковой, 3D-моделирование, 2D- и 3D-анимация, композитинг и синхронизация с музыкой'];
  const copy=(en,ru,tag='p')=>m.append(bilingual(tag,[en,ru],tag==='p'?'case-copy':''));
- copy("Kommo is a CRM platform. Every year, its partners gather in Brazil for Kommo Night to celebrate the year’s achievements, receive awards and hear what’s next. Around 300 guests watched the opening film on the big screen. It set the mood from the first beat","Kommo — CRM-платформа. Каждый год её партнёры собираются в Бразилии на Kommo Night, чтобы подвести итоги года, получить награды и узнать о планах команды. В этот раз в зале было около 300 гостей. Заставка на большом экране с первых секунд задала настроение всему вечеру");
- copy("The brief included references, music and a script. It was up to us to decide how to tell the story. Diana Volkova and I developed the concept and storyboarded each beat. I then animated the 2D and 3D sequences in sync with the music","У нас были референсы, музыка и текст. Предстояло придумать, как рассказать эту историю на экране. Вместе с Дианой Волковой мы разработали концепцию и разложили раскадровку по тактам. Затем я сделала 2D- и 3D-анимацию в ритме музыки");
+ copy("Around 300 guests gathered in Brazil for Kommo’s annual partner event. Before the awards and the presentation of the year’s results, the opening film was shown on the main screen","На ежегодную встречу партнёров Kommo в Бразилии приехали около 300 гостей. В программе — итоги года, награждение и планы команды. Вечер открывала наша заставка");
+ copy("The music, script and visual references were supplied in the brief. The concept and storyboard were developed with Diana Volkova. Each scene was mapped to a musical cue before animation began","Вместе с брифом мы получили музыку, текст и визуальные референсы. Мы с Дианой Волковой придумали концепцию и нарисовали раскадровку. Ещё до начала анимации отметили, на какие доли придётся смена сцен");
  const box=element('div','kn-film'),frame=element('iframe');
  frame.allow='autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock';
  frame.allowFullscreen=true;
@@ -309,7 +309,7 @@ if(id===5){
  syncFilm();new MutationObserver(syncFilm).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  box.append(frame);m.append(box);
  copy('English and Russian subtitles are available. Turn them on or off in the player settings','Субтитры доступны на русском и английском. Включить или отключить их можно в настройках плеера','figcaption');
- copy('Planned to the beat before anything was animated','Сначала разложили историю по тактам','h2');
+ copy('A storyboard built around the soundtrack','Как музыка задала ритм раскадровке','h2');
  const grid=element('div','kn-grid');
  let active=null;
  function stop(){
@@ -337,8 +337,8 @@ if(id===5){
   b.append(img,v);grid.append(b);
  }
  m.append(grid);
- copy('Approved on paper, built in 3D','От эскизов к 3D-анимации','h2');
- m.append(bilingual('p',['The storyboard was recreated digitally for approval. Some scenes were modeled and animated entirely in Blender, while others were animated in After Effects. Everything was then assembled in After Effects and synchronized with the music','Для согласования я перенесла раскадровку в цифровой формат. Часть сцен целиком собрала и анимировала в Blender, остальные анимировала в After Effects. Там же я смонтировала ролик и подогнала смену кадров под музыку'],'mechanism-note'));
+ copy('From storyboard to screen','От эскизов к анимации','h2');
+ m.append(bilingual('p',['The storyboard was redrawn digitally for approval. Some scenes were modeled and animated entirely in Blender. Others were animated in After Effects, where the film was assembled and the timing of each cut was refined','Я перенесла эскизы в цифру и согласовала раскадровку. Часть сцен целиком собрала и анимировала в Blender, остальные — в After Effects. Там же смонтировала ролик и точно подогнала смену кадров под музыку'],'mechanism-note'));
  for(let i=0;i<3;i++){
   const loop=element('video','kn-loop');
   loop.defaultMuted=loop.muted=loop.loop=loop.playsInline=loop.autoplay=true;
@@ -347,7 +347,7 @@ if(id===5){
   loop.setAttribute('aria-label',['Você cria','Juntos','Esta noite'][i]);
   m.append(loop);
  }
- copy('Filmed by the audience as it played','Так выглядело открытие из зала','h2');
+ copy('The opening film, recorded by guests','Открытие вечера глазами гостей','h2');
  const hall=element('video','kn-hall');
  hall.muted=true;hall.loop=true;hall.playsInline=true;hall.controls=false;hall.style.pointerEvents='none';hall.preload='none';hall.poster='night/still3.jpg';hall.src=window.innerWidth*window.devicePixelRatio>1920 && !navigator.connection?.saveData ? 'night/hall-uhd.mp4' : 'night/hall-hd.mp4';
  hall.addEventListener('error',()=>{hall.src='night/hall-hd.mp4'},{once:true});m.append(hall);
@@ -357,8 +357,8 @@ if(id===5){
  }).observe(hall);
 }else if(id===4){
  document.body.classList.add('postamat');
- c.intro=['Moscow Postamat is a contactless delivery service: parcel lockers placed in building entrances and on city streets let people pick up their orders at any time','«Московский постамат» — сервис бесконтактной доставки. Заказ можно забрать в любое время в постамате у дома или прямо в подъезде'];
- c.role=['Motion design, 3D animation, illustration, sticker and emoji design. All content was created by me','Я сама создала все материалы проекта — от иллюстраций, стикеров и эмодзи до 3D-анимации и моушн-дизайна'];
+ c.intro=['Moscow Postamat is a network of self-service parcel lockers. Orders can be collected around the clock, either on the street or inside residential buildings','«Московский постамат» — городская сеть автоматических пунктов выдачи. Забрать заказ можно в любое время на улице рядом с домом или прямо в подъезде'];
+ c.role=['Motion design, 3D animation, illustration, sticker and emoji design','Моушн-дизайн, 3D-анимация, иллюстрации, стикеры и эмодзи'];
  const copy=(en,ru)=>m.append(bilingual('p',[en,ru],'case-copy'));
  const heading=(en,ru)=>m.append(bilingual('h2',[en,ru]));
  const pic=(file,alt)=>{const img=new Image();img.src='postamat/'+file;img.alt=alt;img.loading='lazy';return img};
@@ -391,7 +391,7 @@ if(id===5){
    dialog.showModal();player.play().catch(()=>{})
   };return btn
  }
- copy('Content for the service was created across several formats: short motion videos for its Telegram channel and for ads in other channels, animated and static posters for billboards and outdoor advertising, visuals for articles on Mos.ru and for channel posts, presentations, souvenirs, stickers and emoji','Для сервиса я делала короткие ролики для Telegram и рекламы в других каналах, статичные и анимированные плакаты для наружной рекламы, иллюстрации для статей на mos.ru и постов, презентации, сувениры, стикеры и эмодзи');
+ copy('Short videos were produced for Telegram and paid placements in other channels. The same visual style was carried through to outdoor ads, illustrations for mos.ru, presentations, merchandise and custom emoji','Я делала ролики для Telegram-канала сервиса и рекламы в других каналах, оформляла уличные плакаты и экраны, рисовала иллюстрации для статей на mos.ru. В том же стиле собрала презентации, сувениры, стикеры и эмодзи');
  const hero=element('div','pm-lead'),baseURL='https://player.vimeo.com/video/1069138898?h=1b2f0aab74&autoplay=1&playsinline=1&autopause=0';
  const preview=asset('v:1069138898?h=1b2f0aab74&autoplay=0&playsinline=1&controls=0&muted=1&title=0&byline=0&portrait=0');
  preview.referrerPolicy="strict-origin-when-cross-origin";preview.tabIndex=-1;preview.setAttribute('aria-hidden','true');
@@ -410,14 +410,14 @@ if(id===5){
   player.hidden=true;dialog.prepend(full);dialog.showModal();close.focus();
  };
  dialog.addEventListener('close',()=>{dialog.querySelector('iframe')?.remove();player.hidden=false});
- heading('Lockers that charge your gadgets, told in one bright video','Как зарядить телефон у постамата');
- copy('A video was made to announce the partnership between Moscow Postamat and Beri Zaryad!, which brought phone charging to the lockers. It had to be vivid, modern and technological, and to catch the eye of subscribers of popular news Telegram channels','Благодаря партнёрству с сервисом «Бери заряд!» у постаматов можно зарядить телефон. Чтобы рассказать об этом в новостных Telegram-каналах, я сделала яркий ролик, который сразу привлекает внимание в ленте');
+ heading('Phone charging at the parcel locker','Как зарядить телефон у постамата');
+ copy('A short video was created for Telegram news channels to announce a partnership with Бери заряд! Customers could now charge their phones at a parcel locker while picking up an order','Благодаря партнёрству с «Бери заряд!» у постаматов можно зарядить телефон. Для городских новостных каналов в Telegram я сделала короткий ролик о том, как это работает');
  m.append(gallery('pm-row pm-photos',...['1','2','3','3-1','1-1','2-1'].map(k=>pic('Comp_1034_'+k+'.png.webp','Moscow Postamat × Бери заряд!'))));
- heading('Short videos for a busy feed','Короткие ролики для ленты');
- copy('More videos were produced for the channel and for ads, each one designed to read in a few seconds','Для канала и рекламных публикаций я сделала ещё несколько роликов. В каждом идею можно уловить за пару секунд');
+ heading('Short videos for Telegram','Короткие ролики для Telegram');
+ copy('Each clip was built around a single idea that could be understood in the first few seconds, even while scrolling through a feed','Для канала сервиса и рекламных публикаций я выбрала короткий формат. В каждом ролике — одна идея, которую можно понять за пару секунд, пока листаешь ленту');
  m.append(gallery('pm-row pm-grid',clip('2206',9/16),gallery('pm-stack',clip('8463',16/9),clip('8907',16/9))),gallery('pm-row pm-squares',...['0518','1957','9814'].map(k=>clip(k,1))));
- heading('A friendly face for a parcel locker','Посылка с характером');
- copy('Stickers make the locker feel welcoming and human. A character-parcel was drawn with a full range of moods, from laughing to crying. Emoji were designed for the channel’s posts: numbers, punctuation and short labels like “free”, “safe” and “comfortable”','Для стикеров я придумала персонажа — посылку, которая смеётся, грустит и даже плачет. Для постов в Telegram нарисовала эмодзи с цифрами, знаками препинания и короткими подписями «бесплатно», «безопасно» и «удобно»');
+ heading('A parcel with a personality','Посылка с характером');
+ copy('A parcel was turned into a Telegram sticker character that laughs, sulks and cries. A separate set of custom emoji was designed for posts, with numbers, punctuation and short labels such as “Free” and “Safe”','Главным героем стикеров стала посылка. Она смеётся, грустит и даже плачет. Для постов я нарисовала эмодзи с цифрами, знаками препинания и короткими подписями «бесплатно», «безопасно» и «удобно»');
  m.append(pic('stickers.png','Telegram · Moscow Postamat'));
 }else if(id===3){
  document.body.classList.add('pollinosis');
@@ -457,19 +457,19 @@ if(id===5){
   m.append(grid)
  }
  copy('Prizewinner, HSE Creative Open (Explainer)\nFinalist, DAFES Choice, March 2025','Призёр HSE Creative Open в номинации «Эксплейнер»\nФиналист «Выбора DAFES», март 2025 года','case-copy awards');
- heading('Every spring, allergy turns the season into a test','Каждая весна для меня — испытание');
- copy("Every spring, pollen allergy turns the season into a test for me. It's easy to mistake for a cold, and the longer it goes untreated, the stronger it can get. In this explainer I break it down simply enough for anyone to follow, even a child","Каждую весну у меня начинается аллергия на пыльцу. Её легко спутать с простудой, а без лечения симптомы могут усилиться. Мне хотелось рассказать о поллинозе так, чтобы понял даже ребёнок");
+ heading('Why does this happen every spring?','Почему каждую весну всё начинается заново?');
+ copy("The idea for the film came from my own experience with pollen allergies. Each spring, the same question came up. Why does something as small as a grain of pollen cause so much trouble?","Каждую весну у меня начинается аллергия. Мне стало интересно, почему организм так бурно реагирует на крошечное зерно пыльцы. Из этого вопроса вырос сценарий ролика");
  row('1');
- heading('Medicine had to become clear without becoming simple','Как объяснить сложную тему и не исказить смысл?');
- copy('The challenge was to explain a medical topic in accessible visual language without losing its meaning. I consulted a doctor during development','Я искала понятные зрителю образы и обсуждала их с врачом, чтобы точно передать суть происходящего');
+ heading('How do you explain an allergy to a child?','Как рассказать об аллергии так, чтобы понял даже ребёнок?');
+ copy('Everyday scenes were used to introduce the symptoms. The visual metaphors were discussed with a doctor to keep the explanation accurate','Я начала со знакомых бытовых ситуаций, а для процессов внутри организма подобрала наглядные образы. Обсудила их с врачом, чтобы при упрощении не потерять смысл');
  row('2_2');row('3','010753','4');
- copy('Characters make the symptoms recognizable and give the viewer a human point of entry','Зрителю легче узнать знакомые симптомы, когда он видит, как герой справляется с ними в повседневной жизни');
+ copy('The first clues are in the characters’ expressions and gestures','По мимике и жестам героев видно, как аллергия мешает им в обычной жизни');
  row('011162','012126');
- heading('The immune system is invisible, so I gave it a city to live in','Иммунную систему не видно, поэтому я придумала для неё целый город');
- copy('Pollen is the intruder, a dendritic cell is the scout, a T-cell is the general, B-cells are the engineers, mast cells are the watchtowers. Every process gets a face, and the science stays accurate','Пыльца в этом городе — незваный гость. Дендритная клетка играет роль разведчика, Т-клетка — генерала, а В-клетки — инженеров. Тучные клетки я превратила в сторожевые башни');
+ heading('The immune system, imagined as a city','Как устроен город внутри организма');
+ copy('Pollen is cast as an intruder. A dendritic cell plays the scout, a T cell the general and B cells the engineers. Mast cells are represented by watchtowers','Пыльца попадает в город как незваный гость. Дендритная клетка становится разведчиком, Т-клетка — генералом, а В-клетки — инженерами. Тучные клетки я изобразила в виде сторожевых башен');
  row('5');row('012631','012737');row('6','013012');row('7_1','8');row('013384');
  heading('“I’ll just take a pill, and it’ll all go away!”','«Выпью таблетку, и всё пройдёт!»');
- copy('Antihistamines only relieve symptoms for as long as you take them','Антигистаминные препараты облегчают симптомы лишь на время приёма');
+ copy('The final scene explores the difference between relieving symptoms and treating the allergy itself','В финале я показываю, чем облегчение симптомов отличается от лечения самой аллергии');
  row('gif-4');
 }else if(id===2){
  document.body.classList.add('postcard');
@@ -495,17 +495,17 @@ if(id===5){
  }
  g.append(f)
  });m.append(g)}
- heading('Inspired by Rube Goldberg machines, I wanted to build a story around a chain reaction, where one small action sets an entire world in motion','Меня вдохновили машины Голдберга. Захотелось придумать историю, в которой одно маленькое движение запускает целую цепочку событий');
- m.append(bilingual('p',['A Rube Goldberg machine is a playful chain reaction: a rolling ball tips a lever, triggers another object and sets the next action in motion','Машина Голдберга устроена так, что одно действие влечёт за собой другое. Например, шарик катится по дорожке, задевает рычаг, а тот толкает следующую деталь'],'case-copy'));
+ heading('What would it take to set an entire fair in motion?','Как запустить целую ярмарку одним движением?');
+ m.append(bilingual('p',['The sequence was inspired by Rube Goldberg machines. A ball rolls down a track and tips a lever. The lever nudges another object, and the chain reaction begins','Я взяла за основу принцип машины Голдберга. Шарик катится по дорожке, задевает рычаг, тот толкает следующий предмет — и так одно движение запускает другое'],'case-copy'));
  row([76,40],'662/407',['Rube Goldberg machine','Chain reaction']);
  row([68,60,80],'1',['Wooden figures','Painted wooden toys','Wooden trees']);
- heading('I wanted the digital world to feel almost tangible — like a collection of wooden toys you could pick up, touch and play with','Мне хотелось, чтобы деревянные игрушки на экране казались настоящими и их хотелось взять в руки');
+ heading('Wooden toys you could almost pick up','Мне хотелось, чтобы игрушки на экране так и тянуло взять в руки');
  row([56],'1348/536',['Storyboard']);
- heading('The story follows a little toy pram who grows tired of waiting for her mother and sets off to explore a New Year’s fair. After a series of playful adventures, she returns with a little trophy of her own','Маленькой игрушечной коляске надоедает ждать маму, и она отправляется гулять по новогодней ярмарке. После всех приключений коляска возвращается с маленьким трофеем');
+ heading('A little toy pram gets tired of waiting for Mum and sets off to explore the fair. She comes back with a souvenir','Игрушечной коляске надоедает ждать маму, и она отправляется гулять по ярмарке. Домой она возвращается с маленьким трофеем');
  row([1,'0254'],'662/407',['Snowy hill','Snowman']);row([2],'16/9',['Fairy lights']);
- heading("Like a ball in a Rube Goldberg machine, the pram turns the fair into a New Year's tale","Как шарик в машине Голдберга, коляска приводит в движение всю ярмарку. Так начинается новогодняя сказка");
+ heading("The pram takes the place of the rolling ball, setting off one attraction after another","Вместо шарика по ярмарке катится коляска. По пути она один за другим запускает аттракционы");
  row([3,'0451'],'662/407',['Ferris wheel','Couple']);row([4],'16/9',['Fair']);
- heading('The visual world extends beyond the animation into a collection of festive objects, including Christmas ornaments, a musical carousel and a garland','По мотивам открытки я придумала коллекцию новогодних украшений — ёлочные игрушки, музыкальную карусель и гирлянду');
+ heading('The characters and props were adapted into a collection of Christmas ornaments, a musical carousel and a garland','По мотивам открытки я придумала новогоднюю коллекцию — ёлочные игрушки, музыкальную карусель и гирлянду');
  row([28],'16/9',['Collection']);row([24,20],'662/407',['Snowmen','Wooden figures']);row([16,12],'662/407',['Couple','Mother and pram']);row([8],'1348/815',['Pram and packaging']);
 }else if(id===1){
  document.body.classList.add('arnold');
@@ -527,20 +527,20 @@ if(id===5){
   m.append(grid);
  }
  function copy(tag,en,ru){m.append(bilingual(tag,[en,ru],tag==='p'?'case-copy':''))}
- copy('h2','Wherever Arnold goes, Helga is right behind him. I built the whole video around that joke','Куда бы ни пошёл Арнольд, Хельга тут как тут. На этой шутке я построила весь ролик');
- copy('p',"The task was to announce Najibida's new collection of ceramic toys based on “Hey Arnold!” in a vertical video. The camera follows Helga's chase through Arnold's room, a nod to the show's most iconic dynamic",'К выходу новой коллекции керамических игрушек Najibida по мотивам мультсериала «Эй, Арнольд!» я сделала вертикальный ролик. Камера следует за Хельгой по комнате Арнольда. Как и в мультсериале, она не отстаёт от него ни на шаг');
+ copy('h2','Wherever Arnold goes, Helga is close behind','Куда бы ни пошёл Арнольд, Хельга тут как тут');
+ copy('p','The film was built around a running joke from the series. Instead of making the ceramic figures run, the camera was moved through Arnold’s room to reveal Helga in a different spot each time','В основе ролика — знакомая по мультсериалу шутка. Чтобы показать погоню и сохранить неподвижность керамических фигурок, я анимировала камеру. Каждый раз, когда она поворачивается, Хельга оказывается в новом месте');
  row([10,11,12],'867/814','Hey Arnold!');
  row([13,14],'1324/814','Arnold’s room');
- copy('figcaption','Visual reference: screenshots from the animated series “Hey Arnold!”','Визуальный референс — скриншоты из мультсериала «Эй, Арнольд!»');
- copy('h2','Smooth, glossy, a little heavy: the toys had to read as real glazed ceramic','Гладкие, блестящие, чуть тяжёлые — хотелось, чтобы в игрушках сразу угадывалась глазурованная керамика');
- copy('p','The client supplied the 3D models. I painted them to match the original figurines and refined the textures until they read as ceramic','Заказчица прислала готовые 3D-модели. Я раскрасила их по образцу настоящих фигурок и настроила текстуры, чтобы передать блеск глазури');
+ copy('figcaption','Reference frames from “Hey Arnold!”','Кадры из мультсериала «Эй, Арнольд!»');
+ copy('h2','Recreating the gloss of glazed ceramic','Как передать блеск глазурованной керамики');
+ copy('p','The character models were supplied by Najibida. The colors and surface reflections were matched to the original figurines to preserve the look of hand-painted ceramics','Заказчица прислала готовые 3D-модели персонажей. Я раскрасила их по образцу фигурок и настроила блики на глазури, чтобы сохранить ощущение ручной росписи');
  row([15],'1348/1312','Arnold & Helga · Materials');
- copy('h2',"One step into Arnold's room, and you're back in the cartoon",'Стоит зайти в комнату Арнольда — и ты снова в мультсериале');
+ copy('h2',"Inside Arnold’s bedroom",'Стоит зайти в комнату Арнольда — и ты снова в мультсериале');
  row([0],'16/9','Arnold’s room · Blender');
- copy('p','Rebuilt in Blender from series stills, with the sloping wall, the wall-to-wall bookcase and the skylights intact. Warm light and tuned materials carry the cozy feel of the original','Я воссоздала комнату в Blender по кадрам из мультсериала. Сохранила наклонную стену, книжный шкаф во всю стену и окна в потолке. Подобрала материалы и настроила тёплый свет, чтобы в комнате было так же уютно, как в мультфильме');
+ copy('p','The room was rebuilt in Blender from frames of the original series. The sloping wall, floor-to-ceiling bookshelves and skylights were kept, and warm lighting was used to recreate the mood of the cartoon','Я собрала комнату в Blender по кадрам из мультсериала. Повторила наклонную стену, книжный шкаф до потолка и окна в крыше. Чтобы комната получилась такой же уютной, как в мультфильме, настроила тёплый свет');
  row([7,6,8],'433/280','Room details');
  row([5,9],'662/407','Room details');
- copy('h2','Arnold stays put. Helga shows up from everywhere','Арнольд с места не двигается, а Хельга появляется то тут, то там');
+ copy('h2','Arnold stays still. How many times can you spot Helga?','Арнольд не двигается с места. А сколько раз в кадре появляется Хельга?');
  row([16,1,3,4,17,2],'9/16','Arnold & Helga');
 }
 m.querySelectorAll('.case-media-grid').forEach((g,i)=>{if(g.children.length===1){g.replaceWith(g.firstElementChild)}else{g.classList.add('story-pair');if(g.children.length===3)g.classList.add('story-triple')}});if(c.role){const credits=document.createElement('div');credits.className='case-credits';credits.append(bilingual('div',['My role','Моя роль']),bilingual('div',c.role));
