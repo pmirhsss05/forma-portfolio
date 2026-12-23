@@ -74,6 +74,33 @@ html[lang=en] .project .lang [data-lang=en],html[lang=ru] .project .lang [data-l
 .pol-row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gutter)}
 .pol-row>*{width:100%;height:auto;aspect-ratio:var(--ratio);display:block;object-fit:cover;border-radius:6px}
 @media(max-width:750px){.pol-row{gap:8px}.pollinosis .case-intro{padding-bottom:4px}.pollinosis .case-media>h2{padding-top:8px}}
+
+.ai-landing{container-type:inline-size;background:white;color:#100642;border-radius:8px;overflow:hidden;text-align:center;font-family:var(--body)}
+.ai-hero{display:grid;grid-template-columns:55% 45%;align-items:center;text-align:left;padding:4cqw 2% 5cqw 11%;font:600 1.7cqw/1.2 var(--body)}
+.ai-hero strong{display:block;font:600 3.95cqw/1.08 var(--body);letter-spacing:-.035em;margin:1.2cqw 0}
+.ai-landing .ai-desc{font:500 1.16cqw/1.48 var(--body);max-width:54cqw;margin:1.2cqw auto 3cqw;text-wrap:pretty}
+.ai-hero .ai-desc{margin:1.3cqw 0 2.8cqw;max-width:40cqw}
+.ai-hero span{display:inline-block;padding:1.1cqw 2.7cqw;border-radius:100px;background:linear-gradient(95deg,#ffec78,#96ec74,#49efeb);font:600 1.13cqw/1.1 var(--body)}
+.ai-landing video{width:100%;display:block;height:auto;pointer-events:none}
+.ai-title{font:500 2.75cqw/1.14 var(--body);letter-spacing:-.035em;text-wrap:balance}
+.ai-copy{min-height:10.7cqw;padding:0 6%;display:flow-root}
+.ai-landing .ai-stage{width:78%;margin:auto;aspect-ratio:896/400;border-radius:1.3cqw}
+.ai-landing .kommo-tabs{gap:0;max-width:94%;flex-wrap:wrap;margin-bottom:4cqw}
+.ai-landing .kommo-tabs button{font:600 1.13cqw/1.2 var(--body);border-radius:100px;background:#f4effe;color:#100642;transition:background .2s}
+.ai-landing .kommo-tabs button::after{display:none}
+.ai-landing .kommo-tabs button:hover{background:#eee3ff}
+.ai-landing .kommo-tabs button[aria-pressed=true]{background:#e2d2fc}
+@container(max-width:720px){
+.ai-hero{display:block;padding:7% 6%;font-size:17px}
+.ai-hero strong{font-size:7cqw;margin:4cqw 0}
+.ai-landing .ai-desc{font-size:14px;max-width:100%;margin:3cqw auto 5cqw}
+.ai-hero span{font-size:13px;padding:12px 20px}
+.ai-hero video{width:82%;margin:5% auto 0}
+.ai-title{font-size:5.2cqw}
+.ai-copy{min-height:calc(12cqw + 108px)}
+.ai-landing .ai-stage{width:96%}
+.ai-landing .kommo-tabs button{font-size:12px;padding:6px 9px}
+}
 </style><style>
 /* Fit long, nonbreaking intro phrases on narrow phones. */
 @media(max-width:359px){
@@ -268,6 +295,46 @@ if(id===5){
  }
  tabs.append(hint);
  m.append(demo,grid);select(0);
+ {
+ const landing=element('div','ai-landing');
+ landing.innerHTML='<div class="ai-hero"><div>✦ Kommo AI<strong>Turn every lead into sales<br>with AI CRM</strong><div class="ai-desc">Kommo is built to capture, chat, and convert across WhatsApp, Instagram, TikTok, and beyond</div><span>Go to account　✦</span></div></div><div class="ai-copy" aria-live="polite"><div class="ai-title"></div><div class="ai-desc"></div></div>';
+ const names=['Reply 24/7','Book appointments','Manage pipeline','Analyze data','Get AI help'];
+ const copy=["Convert every lead effortlessly with AI CRM","Texts, comments, voice messages — Kommo AI replies, qualifies, and drives sales 24/7 in any language, across every platform you sell on","Let AI run your calendar & skip the chaos","From booking appointments to rescheduling meetings to task creations, Kommo AI CRM runs your calendar so you don’t have to","No more stuck leads, your pipeline runs itself","Kommo AI CRM updates stages, routes leads, and keeps your pipeline active so nothing falls through the cracks","Skip manual reports, just chat with your AI CRM","Ask questions, get instant insights, and generate reports in seconds. AI analyst turns your data into answers without the manual work","Navigate Kommo with AI Copilot","Copilot is built-in your AI CRM & gives real-time support, auto-fills missing lead info, and pulls verified answers. No more getting stuck"];
+ function clip(file,label){
+  const v=element('video');
+  v.muted=v.defaultMuted=v.playsInline=v.loop=true;
+  v.preload='none';v.setAttribute('aria-label',label);
+  for(const ext of ['webm','mp4']){
+   const source=element('source');source.type='video/'+ext;
+   source.src='https://pcfcdn.kommo.com/images/ai/en/'+file+'.'+ext;v.append(source);
+  }
+  return v;
+ }
+ const intro=clip('hero-block','Kommo AI — Lead card');
+ intro.style.aspectRatio='520/440';intro.autoplay=true;
+ landing.firstChild.append(intro);
+ const clips=['reply-24-7','book-appointments','manage-pipeline','analyze-data','get-ai-help'].map((file,i)=>clip(file,names[i]));
+ const controls=element('div','kommo-tabs'),screen=element('div','ai-stage');
+ landing.append(screen,controls);
+ controls.append(bilingual('span',['Try clicking a tab','Попробуй нажать'],'kommo-hint'));
+ const options=names.map((name,i)=>{
+  const b=element('button');b.type='button';b.textContent=name;
+  b.onclick=()=>{controls.classList.add('dismissed');show(i)};
+  controls.append(b);return b;
+ });
+ function show(i){
+  if(screen.firstChild===clips[i])return;
+  screen.firstChild?.pause();
+  landing.querySelector('.ai-title').textContent=copy[i*2];
+  landing.querySelector('.ai-copy .ai-desc').textContent=copy[i*2+1];
+  options.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  const v=clips[i];screen.replaceChildren(v);v.currentTime=0;v.autoplay=true;v.play().catch(()=>{});
+ }
+ m.append(bilingual('h2',['Animations were also created for Kommo’s landing pages','Ещё я анимировала интерфейс для лендингов Kommo'],'case-copy accent tight'),
+ bilingual('p',['On the AI CRM landing page, each animation shows how a task is handled in Kommo, from replying to a message to generating a report','На лендинге AI CRM каждая анимация показывает одну задачу в Kommo — от ответа на сообщение до подготовки отчёта'],'mechanism-note'),landing);
+ show(4);
+ }
+
  const hand=movie('ai-agent-inapp-v2','Kommo AI agent — Ask, Build, Analyze');
  hand.className='kommo-hand';hand.autoplay=true;hand.width=2560;hand.height=1440;
  m.append(bilingual('h2',['The 3D hand was also animated for Kommo’s new home screen, where users can interact with AI agent','Для нового главного экрана Kommo, где пользователи общаются с AI agent, я также анимировала 3D-руку'],'case-copy accent tight'),
