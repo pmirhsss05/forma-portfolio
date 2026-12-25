@@ -240,7 +240,7 @@ const cases={
 5:{intro:["At amoCRM, I created the animations for Kommo’s homepage and brought the 3D hand to life inside the product. On the website, it guides viewers through the interface. In Kommo, it reacts to the questions people hover over","В amoCRM я сделала анимации для главной страницы Kommo и оживила 3D-руку в самом продукте. На сайте она ведёт зрителя по интерфейсу, а внутри Kommo реагирует на наведение курсора"],sections:[],role:["UI animation, 3D hand animation, AI-generated transitions, design and animation of status indicators","Анимация интерфейса и 3D-руки, генерация переходов с помощью ИИ, дизайн и анимация плашек со статусами"]}
 };const c=cases[id],desc=document.querySelector('#description');desc.classList.add('case-copy');const m=document.createElement('section');m.className='case-media rebuilt-case';desc.closest('.case-intro').after(m);
 const bilingual=(tag,pair,cls='')=>{const e=document.createElement(tag);e.className=cls;e.dataset.caseEn=pair[0];e.dataset.caseRu=pair[1];return e};
-function asset(f){if(/^[vky]:/.test(f)){const e=document.createElement('iframe');e.loading='lazy';e.src=({v:'https://player.vimeo.com/video/',k:'https://kinescope.io/embed/',y:'https://www.youtube-nocookie.com/embed/'})[f[0]]+f.slice(2);e.title='Project video';e.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';e.allowFullscreen=true;return e}const e=document.createElement('img');e.loading='lazy';e.alt='Project artwork';e.addEventListener('error',()=>{if(e.src.includes('/source/'))e.src=e.src.replace('/source/','/disp/');else if(e.src.includes('/max_1200_webp/'))e.src=e.src.replace('/max_1200_webp/','/disp/')},{once:true});e.src='https://mir-s3-cdn-cf.behance.net/project_modules/'+(f.endsWith('.gif')?'source/':'max_1200_webp/')+f;return e}
+function asset(f){if(/^[vky]:/.test(f)){const e=document.createElement('iframe');e.loading='lazy';e.src=({v:'https://player.vimeo.com/video/',k:'https://kinescope.io/embed/',y:'https://www.youtube-nocookie.com/embed/'})[f[0]]+f.slice(2)+(f[0]==='v'?'#t=0s':f[0]==='k'?(f.includes('?')?'&':'?')+'t=0':'');e.title='Project video';e.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';e.allowFullscreen=true;return e}const e=document.createElement('img');e.loading='lazy';e.alt='Project artwork';e.addEventListener('error',()=>{if(e.src.includes('/source/'))e.src=e.src.replace('/source/','/disp/');else if(e.src.includes('/max_1200_webp/'))e.src=e.src.replace('/max_1200_webp/','/disp/')},{once:true});e.src='https://mir-s3-cdn-cf.behance.net/project_modules/'+(f.endsWith('.gif')?'source/':'max_1200_webp/')+f;return e}
 if(id===5){
  document.body.classList.add('kommo-case');
  m.append(bilingual('h2',['After the AI agent rebrand, we redesigned Kommo’s homepage to show how the agent works','После ребрендинга AI agent мы обновили главную страницу Kommo, чтобы показать, как работает ассистент'],'case-copy accent tight'),
@@ -369,7 +369,7 @@ if(id===5){
  frame.allowFullscreen=true;
  const syncFilm=()=>{
   const ru=document.documentElement.lang==='ru';
-  const src='https://kinescope.io/embed/5Ace2fHncwZ2gLWmNuejyM?texttrack='+(ru?'ru':'en')+'&transparent=0';
+  const src='https://kinescope.io/embed/5Ace2fHncwZ2gLWmNuejyM?texttrack='+(ru?'ru':'en')+'&transparent=0&t=0';
   if(frame.src!==src)frame.src=src;
   frame.title=p[ru?1:0];
  };
@@ -472,7 +472,7 @@ if(id===5){
   visible.forEach(v=>v.pause());
   const full=document.createElement('iframe');
   full.referrerPolicy=preview.referrerPolicy;full.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';full.allowFullscreen=true;
-  full.title='Бери заряд! / Beri Zaryad!';full.src=baseURL+'&muted=0&controls=1';
+  full.title='Бери заряд! / Beri Zaryad!';full.src=baseURL+'&muted=0&controls=1#t=0s';
   close.setAttribute('aria-label',document.documentElement.lang==='ru'?'Закрыть видео':'Close video');
   player.hidden=true;dialog.prepend(full);dialog.showModal();close.focus();
  };
@@ -494,7 +494,7 @@ if(id===5){
  const enFiles={'011162':'011162-en.webp','013384':'013384-en.webp','6':'6-en.webm','gif-4':'gif-4-en.webm'};
  function switchFilm(){
   const ru=document.documentElement.lang==='ru';
-  const src='https://player.vimeo.com/video/'+(ru?'1069264331':'1104928545')+'?title=0&byline=0&portrait=0';
+  const src='https://player.vimeo.com/video/'+(ru?'1069264331':'1104928545')+'?title=0&byline=0&portrait=0#t=0s';
   if(film.src!==src)film.src=src;
   film.title=p[ru?1:0];
   localizedMedia.forEach(refresh=>refresh());

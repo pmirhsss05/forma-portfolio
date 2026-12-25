@@ -13,7 +13,7 @@ function videoUrl(raw){
  if(u.protocol!=='https:')return '';
  if(['vimeo.com','player.vimeo.com'].includes(host)){
  const i=parts.findIndex(v=>/^\d+$/.test(v)),h=u.searchParams.get('h')||parts[i+1];
- if(i>=0)return 'https://player.vimeo.com/video/'+parts[i]+(h&&/^[a-z0-9]+$/i.test(h)?'?h='+h:'')
+ if(i>=0)return 'https://player.vimeo.com/video/'+parts[i]+(h&&/^[a-z0-9]+$/i.test(h)?'?h='+h:'')+'#t=0s'
  }
  if(['youtube.com','m.youtube.com','youtu.be','youtube-nocookie.com'].includes(host)){
  const code=u.searchParams.get('v')||(host==='youtu.be'?parts[0]:parts[1]);
