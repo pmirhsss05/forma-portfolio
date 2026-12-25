@@ -16,32 +16,9 @@ html:has(.reel-view) .screen{visibility:hidden}
 body.index .reel-view button{position:absolute;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));width:46px;height:46px;display:grid;place-items:center;cursor:pointer;background:var(--blue);color:white;border:0;border-radius:50%}
 body.index .reel-view button:hover{background:#fff;color:var(--blue)}
 </style><style>
-.reel-soon{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;aspect-ratio:16/9;background:#101943;color:var(--cream);container-type:inline-size;display:grid;place-items:center}
-.reel-soon p{margin:0;text-align:center;font:500 10.6cqw/.96 var(--display);letter-spacing:-.055em}
-.reel-soon small{display:block;font:400 2.45cqw/1.2 var(--body);letter-spacing:-.02em;margin-top:1.55cqw}
-.reel-soon svg{position:absolute;z-index:-1;fill:currentColor;aspect-ratio:1;height:auto}
-.reel-soon .sky{width:63%;left:-27%;top:-29%;color:var(--blue)}
-.reel-soon .leaf{width:58%;right:-23%;bottom:-29%;color:var(--olive)}
-.reel-soon .bud{width:11%;left:18%;bottom:8%;color:#f3c267}
-.reel-soon .star{width:15%;right:14%;top:6%;color:var(--cream)}
-@media(max-width:600px){.reel-soon{aspect-ratio:5/4}.reel-soon small{font-size:4cqw;margin-top:3cqw}.reel-soon p{font-size:13cqw}}
-@media(prefers-reduced-motion:no-preference){
-.reel-soon svg{animation:bloom 22s linear infinite,drift 8s ease-in-out infinite alternate}
-.reel-soon .leaf{animation-delay:-8s,-6s;animation-direction:reverse,alternate}
-.reel-soon .bud{animation-duration:9s,5s;animation-delay:-2s,-3s}
-.reel-soon .star{animation-duration:13s,6s;animation-delay:-5s,-1s}
-.reel-soon p{animation:float-type 5s ease-in-out infinite alternate}
-@keyframes bloom{to{rotate:1turn}}
-@keyframes drift{from{translate:-4% -4%;scale:.93}to{translate:5% 6%;scale:1.06}}
-@keyframes float-type{from{translate:0 -.65cqw}to{translate:0 .65cqw}}
-}
-</style><style>.tags[data-year]::after{content:attr(data-year);padding:8px 12px;border-radius:100px;box-shadow:inset 0 0 0 1px currentColor;color:var(--brown)}</style></head><body class="index" id="top"><header><a class="brand" href="#top"><h1 data-ru="Ксения Денисова">Kseniia Denisova</h1></a><nav class="nav"><a href="#about" data-ru="Обо мне">About</a><a class="nav-cv" href="cv.html" data-ru="Резюме">CV</a><a href="#portfolio" data-ru="Портфолио">Portfolio</a><a href="#contact" data-ru="Контакты">Contact</a></nav><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></header><main><section class="hero"><div class="reel-soon">
-<svg class="sky" aria-hidden="true" viewBox="0 0 64 64"><path d="M29 22C22 14 25 6 33 7C42 8 44 17 38 26C55 12 64 29 49 36Q44 39 39 36C54 50 39 62 31 48Q28 44 29 40C17 57 3 44 16 35Q20 32 25 32C5 30 10 12 23 19Q27 21 29 22Z"/></svg>
-<svg class="leaf" aria-hidden="true" viewBox="0 0 64 64"><path d="M29 22C22 14 25 6 33 7C42 8 44 17 38 26C55 12 64 29 49 36Q44 39 39 36C54 50 39 62 31 48Q28 44 29 40C17 57 3 44 16 35Q20 32 25 32C5 30 10 12 23 19Q27 21 29 22Z"/></svg>
-<svg class="bud" aria-hidden="true" viewBox="0 0 64 64"><path d="M29 22C22 14 25 6 33 7C42 8 44 17 38 26C55 12 64 29 49 36Q44 39 39 36C54 50 39 62 31 48Q28 44 29 40C17 57 3 44 16 35Q20 32 25 32C5 30 10 12 23 19Q27 21 29 22Z"/></svg>
-<svg class="star" aria-hidden="true" viewBox="0 0 64 64"><path d="M29 22C22 14 25 6 33 7C42 8 44 17 38 26C55 12 64 29 49 36Q44 39 39 36C54 50 39 62 31 48Q28 44 29 40C17 57 3 44 16 35Q20 32 25 32C5 30 10 12 23 19Q27 21 29 22Z"/></svg>
-<p><span data-ru="Шоурил">Showreel</span><small data-ru="Смотреть ▶">Play ▶</small></p>
-<button type="button" class="screen" aria-label="Showreel"></button></div><div class="hero-meta"><span data-ru="Моушн-дизайнер / 2D и 3D">Motion designer / 2D &amp; 3D</span></div></section><section id="about" class="about-new"><div><p class="eyebrow" data-ru="Немного обо мне">A little about me</p><h2 data-ru="Привет, я Ксюша!">Hi, I’m Ksenia!</h2><p style="white-space:pre-line" data-ru="Я моушн-дизайнер. Уже три года занимаюсь 2D- и 3D-анимацией. Мне нравится придумывать маленькие миры и оживлять персонажей. Особенно люблю проекты, в которых участвую на всех этапах — от идеи до анимации.
+.reel-soon{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:16/9;background:#101943}
+.reel-soon iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+</style><style>.tags[data-year]::after{content:attr(data-year);padding:8px 12px;border-radius:100px;box-shadow:inset 0 0 0 1px currentColor;color:var(--brown)}</style></head><body class="index" id="top"><header><a class="brand" href="#top"><h1 data-ru="Ксения Денисова">Kseniia Denisova</h1></a><nav class="nav"><a href="#about" data-ru="Обо мне">About</a><a class="nav-cv" href="cv.html" data-ru="Резюме">CV</a><a href="#portfolio" data-ru="Портфолио">Portfolio</a><a href="#contact" data-ru="Контакты">Contact</a></nav><div class="lang"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div></header><main><section class="hero"><div class="reel-soon"><iframe title="Showreel preview" aria-hidden="true" tabindex="-1" allow="autoplay" src="https://kinescope.io/embed/hwSexSQSkbCdEqs3jXoJJU"></iframe><button type="button" class="screen" aria-label="Showreel"></button></div><div class="hero-meta"><span data-ru="Моушн-дизайнер / 2D и 3D">Motion designer / 2D &amp; 3D</span></div></section><section id="about" class="about-new"><div><p class="eyebrow" data-ru="Немного обо мне">A little about me</p><h2 data-ru="Привет, я Ксюша!">Hi, I’m Ksenia!</h2><p style="white-space:pre-line" data-ru="Я моушн-дизайнер. Уже три года занимаюсь 2D- и 3D-анимацией. Мне нравится придумывать маленькие миры и оживлять персонажей. Особенно люблю проекты, в которых участвую на всех этапах — от идеи до анимации.
 
 Сейчас я работаю в amoCRM над продуктом Kommo. Часть рутины я автоматизирую в After Effects. Например, для одной страницы сайта нужно было подготовить пять анимаций на пяти языках. Теперь на все 25 роликов уходит на полтора часа меньше.">I’m a motion designer with three years of experience in 2D and 3D animation. I love building little worlds and bringing characters to life, especially when I get to take a project from the first sketch to the final frame.
 
