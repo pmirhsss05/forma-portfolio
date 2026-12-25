@@ -73,8 +73,8 @@ const portfolioTitles = [
     "Заставка для Kommo Night"
   ],
   [
-    "3D video “Arnold and Helga”",
-    "3D-ролик «Арнольд и Хельга»"
+    "3D promo video “Arnold and Helga”",
+    "3D-проморолик «Арнольд и Хельга»"
   ],
   [
     "Animated card “New Year's Fair”",
