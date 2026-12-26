@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kseniia Denisova: Portfolio</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="design-system.css?v=arrows20"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brand &amp; Product Motion for Kommo — Kseniia Denisova</title>
+<meta name="description" content="Brand and product animations for Kommo’s homepage, including UI motion and 3D hand gestures for the AI agent.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Brand &amp; Product Motion for Kommo — Kseniia Denisova">
+<meta property="og:description" content="Brand and product animations for Kommo’s homepage, including UI motion and 3D hand gestures for the AI agent.">
+<meta property="og:url" content="https://susha-is-creating.onrender.com/project.html?id=5">
+<meta property="og:image" content="https://susha-is-creating.onrender.com/Cover%20Kommo.jpg">
+<meta property="og:image:alt" content="Brand and product motion design for Kommo">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="design-system.css?v=arrows20"><style>
 .arnold{--pager-color:#132a67}
 .arnold :is(.case-main,.case-floating){--arrow-ink:var(--cream);background:var(--pager-color);color:var(--arrow-ink)}
 .arnold .case-main{padding-bottom:8px}
@@ -218,7 +226,7 @@ function renderPager(l){
  for(const a of pager.querySelectorAll('a')){
   const prev=a.rel==='prev',target=order[(order.indexOf(id)+(prev?-1:1)+order.length)%order.length];
   const title=portfolioTitle(target,l,projects[target][ru?1:0]);
-  a.href='project.html?id='+target;
+  a.href='project/'+target+'/';
   a.querySelector('span:not([aria-hidden])').textContent=title;
   a.setAttribute('aria-label',(prev?(ru?'Предыдущий проект':'Previous project'):(ru?'Следующий проект':'Next project'))+' — '+title);
  }
